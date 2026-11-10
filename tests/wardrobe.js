@@ -1,0 +1,30 @@
+// v55 : vêtements : catalogue, achat vérifié, garde-robe, porter / retirer, tenues enregistrées, migration
+const store = global.__store = {};
+global.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }, get length() { return Object.keys(store).length; }, key: i => Object.keys(store)[i] };
+const OLD = { v: 1, id: 'cold2', name: 'Vieux', money: 9000, xp: 3000, updated: 1790000000000, cars: [{ id: 'saetta', type: 'super', color: 0, up: {} }], props: {}, outfit: { top: 0xc8231e, bottom: 0x1d5fd6, shoes: 0x1b1c20, hat: 'beanie', hatCol: 0x16a05a, glasses: true }, guns: { pistol: 10 }, gunOwn: { pistol: true }, stats: { done: 1, failed: 0, earned: 0, days: 0 }, pistol0: true, schema: { version: 2, migrationHistory: [{ version: 2 }], lastMigrationDate: null }, profile: { legacy: true }, food: {}, hunger: 80, buffs: [], purchases: [] };
+store['asphalte.careers'] = JSON.stringify([{ id: 'cold2', name: 'Vieux', updated: OLD.updated }]); store['asphalte.career.cold2'] = JSON.stringify(OLD); store['asphalte.active'] = 'cold2';
+require('./harness')(`
+const store=__store;
+Game.init(); const G=Game; G.started=true; let fails=0; const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) fails++; };
+for(let i=0;i<5;i++) G.tick(1/30);
+const s=Career.s;
+ok(s.schema.version===SaveSchema.latest() && Array.isArray(s.wardrobe) && s.wardrobe.length===5 && s.wardrobe.some(x=>x.id==='beanie' && x.color===0x16a05a) && s.outfit.top===0xc8231e && s.hunger>79, 'migration 2 → '+SaveSchema.latest()+' : garde-robe tirée de la tenue actuelle, tenue et faim conservées');
+ok(CLOTHING_ITEMS.length>=18 && CLOTHING_ITEMS.every(c=>c.id&&c.name&&c.category&&c.price>0&&c.model&&c.texture&&c.availableColors.length), 'catalogue : '+CLOTHING_ITEMS.length+' articles complets');
+s.money=100;
+let r=Wardrobe.buy('coat',0x2b3a55); ok(!r.ok && s.money===100, 'manteau trop cher : refusé');
+r=Wardrobe.buy('tshirt',0x123456); ok(!r.ok, 'couleur hors catalogue : refusée');
+r=Wardrobe.buy('tshirt',0xf0b400); ok(r.ok && s.money===75 && s.outfit.topItem==='tshirt' && s.outfit.sleeves==='short' && Foot.app.sleeve===Foot.app.skin && Foot.app.top===0xf0b400, 't-shirt jaune acheté et porté (manches courtes sur le personnage)');
+r=Wardrobe.buy('shorts',0x1b1c20); ok(r.ok && Foot.app.legLow===Foot.app.skin && Foot.app.bottom===0x1b1c20, 'short porté');
+const m=s.money; r=Wardrobe.buy('tshirt',0xf0b400); ok(r.ok && r.owned && s.money===m, 'article déjà possédé : porté sans repayer');
+ok(Wardrobe.equip('sweat',0xc8231e) && Foot.app.sleeve===0xc8231e && s.outfit.top===0xc8231e, 'remettre l\\'ancien haut (garde-robe) gratuitement');
+ok(!Wardrobe.equip('coat',0x2b3a55), 'impossible de porter un article non acheté');
+ok(Wardrobe.unequip('hat') && !s.outfit.hat && Wardrobe.unequip('glasses') && !Foot.app.glasses, 'retirer bonnet et lunettes');
+ok(!Wardrobe.unequip('top'), 'on ne peut pas retirer son haut');
+s.money=500; ok(Wardrobe.buy('backpack',0x16a05a).ok && Foot.app.backpack && Wardrobe.buy('scarf',0xc8231e).ok && Foot.app.scarf, 'sac à dos et écharpe portés');
+ok(Wardrobe.saveOutfit('Sport') && s.outfits.length===1, 'tenue enregistrée');
+Wardrobe.equip('tshirt',0xf0b400); ok(Wardrobe.wearOutfit(0) && s.outfit.top===0xc8231e && s.outfit.scarf, 'tenue remise en un clic');
+s.money=500; ok(Wardrobe.buy('dress',0x7d2bb8).ok && Foot.app.skirt && Foot.app.skirtCol===0x7d2bb8, 'robe');
+Career.save(); const sv=JSON.parse(store['asphalte.career.cold2']); ok(sv.wardrobe.length===s.wardrobe.length && sv.outfits.length===1 && sv.outfit.dress, 'garde-robe, tenues et tenue portée sauvegardées');
+const n=SaveSys.create('Neuf'); ok(n.schema.version===SaveSchema.latest() && Array.isArray(n.wardrobe) && n.profile===null, 'nouvelle carrière au dernier format');
+console.log(fails+' échec(s)');
+`);

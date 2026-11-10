@@ -1,0 +1,67 @@
+{
+ "Barrel_01": {
+  "tris": 900
+ },
+ "wooden_crate_01": {
+  "tris": 600
+ },
+ "concrete_road_barrier": {
+  "tris": 900
+ },
+ "ocean_buoy": {
+  "tris": 1500,
+  "err": 0.02
+ },
+ "lifebuoy": {
+  "tris": 900
+ },
+ "utility_box_01": {
+  "tris": 900
+ },
+ "exterior_aircon_unit": {
+  "tris": 1500,
+  "skip": [
+   "rusted"
+  ]
+ },
+ "metal_trash_can": {
+  "tris": 1200,
+  "skip": [
+   "rust"
+  ]
+ },
+ "WetFloorSign_01": {
+  "tris": 228
+ },
+ "CoffeeCart_01": {
+  "tris": 3500,
+  "err": 0.02
+ },
+ "security_camera_01": {
+  "tris": 800
+ },
+ "hand_truck": {
+  "tris": 1500,
+  "err": 0.08
+ },
+ "cardboard_box_01": {
+  "tris": 400
+ },
+ "steel_frame_shelves_01": {
+  "tris": 2500
+ },
+ "modern_arm_chair_01": {
+  "tris": 3000
+ },
+ "CashRegister_01": {
+  "tris": 2000
+ },
+ "anthurium_botany_01": {
+  "tris": 3000,
+  "err": 0.03
+ },
+ "calathea_orbifolia_01": {
+  "tris": 4000,
+  "err": 0.02
+ }
+}

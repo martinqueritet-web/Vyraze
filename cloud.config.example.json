@@ -1,0 +1,7 @@
+{
+  "url": "https://VOTRE-PROJET.supabase.co",
+  "anonKey": "la clé « anon public » (Project Settings → API)",
+  "owner": "Ton prénom et nom (responsable des données)",
+  "contact": "adresse e-mail de contact pour les joueurs",
+  "region": "Union européenne (Francfort)"
+}

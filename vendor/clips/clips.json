@@ -1,0 +1,8 @@
+[
+ {"id": "ville", "cap": "Le centre d'affaires · 9 h 18", "dur": 4.5},
+ {"id": "volta", "cap": "Concept Volta · 16 h 36", "dur": 4.5},
+ {"id": "nature", "cap": "Le massif · 15 h 24", "dur": 4.5},
+ {"id": "trafic", "cap": "Heure de pointe · 10 h 12", "dur": 4.5},
+ {"id": "cote", "cap": "Le front de mer · 17 h 42", "dur": 4.5},
+ {"id": "nuit", "cap": "Centre-ville la nuit · 22 h 24", "dur": 4.5}
+]

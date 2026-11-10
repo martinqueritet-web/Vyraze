@@ -1,0 +1,17 @@
+# Netlify : à chaque envoi sur GitHub, le site est reconstruit et publié tout seul.
+[build]
+  command = "ASPHALTE_SINGLE= ASPHALTE_INDEX=1 ASPHALTE_NOGAMEJS=1 python3 build.py site"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+# fichiers lourds (textures, personnages, vidéos) : gardés en cache par le navigateur une semaine
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/clips/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
