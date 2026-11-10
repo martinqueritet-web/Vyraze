@@ -140,7 +140,7 @@ const Terminal = {
     const R = rng(b.acc.seed || 1), scene = new THREE.Scene(), kit = new Kit();
     const W = 240, D = 80, H = 14, MZ = 6.5;
     scene.background = new THREE.Color(0x9ec4e8); scene.environment = IM.env;
-    const it = { scene, kit, colliders: kit.cols, doors: [], lights: [], kind: 'terminal', b, anims: [], spots2: null, stairs: null, upper: null, H, title: 'Aéroport international d’Asphalte', spots: { sit: [], stand: [], loops: [], chat: [], dance: [] }, W, D, hemiK: 1.5, terminal: true };
+    const it = { scene, kit, colliders: kit.cols, doors: [], lights: [], kind: 'terminal', b, anims: [], spots2: null, stairs: null, upper: null, H, title: 'Aéroport international de Vyraze', spots: { sit: [], stand: [], loops: [], chat: [], dance: [] }, W, D, hemiK: 1.5, terminal: true };
     it.exit = { x: 0, z: -D / 2 + 0.9 }; it.spawn = { x: 0, z: -D / 2 + 1.8, yaw: 0 };
     // sol, plafond technique (lames bois), structure
     kit.box(TM.floor, W, 0.1, D, 0, -0.05, 0);

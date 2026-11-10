@@ -14,7 +14,7 @@ head = re.sub(r'<body>\s*', '', head, count=1)
 head = re.sub(r'<meta charset="utf-8">\s*', '', head)
 head = re.sub(r'<meta name="theme-color"[^>]*>\s*', '', head)
 # le viewport est gardé (écran de téléphone : largeur réelle, pas de zoom)
-head = re.sub(r'<title>.*?</title>', '<title>Asphalte</title>', head, flags=re.S)
+head = re.sub(r'<title>.*?</title>', '<title>Vyraze</title>', head, flags=re.S)
 if 'color-scheme: dark' not in head: head = head.replace(':root {', ':root { color-scheme: dark;', 1)
 rest = re.sub(r'</body>\s*</html>\s*$', '', rest.rstrip())
 out = head + rest

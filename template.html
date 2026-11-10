@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0d0f12">
-<title>Asphalte — monde ouvert</title>
+<title>Vyraze — monde ouvert</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -686,6 +686,35 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
 @media (max-height:620px){
   .touchhelp{font-size:13px;margin:0 0 14px}
 }
+/* v60 : nouvelle cover VYRAZE (nuit, néon orange-rose-violet, vidéos du jeu assombries) */
+#start{--neon1:#ff9a3c;--neon2:#ff3d7f;--neon3:#8a3ffc;background:#07070d;color:#f2f2f7}
+#start .st-bg{background:#07070d}
+#start .st-bg video,#start .st-bg .st-img{filter:saturate(1.15) contrast(1.08) brightness(.82)}
+#start .st-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 75% 40%,rgba(138,63,252,0) 40%,rgba(7,7,13,.55) 100%),linear-gradient(180deg,rgba(255,61,127,.10),rgba(138,63,252,.14))}
+#start .st-veil{background:linear-gradient(90deg,rgba(7,7,13,.94) 0%,rgba(7,7,13,.82) 30%,rgba(7,7,13,.30) 58%,rgba(7,7,13,0) 76%),linear-gradient(0deg,rgba(7,7,13,.85) 0%,rgba(7,7,13,0) 30%)}
+#start .st-top{color:#9a9cb0}
+#start .st-top b{color:#fff}
+#start .st-new{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+#start .title{display:grid;gap:10px;color:#fff}
+#start .title .ttl{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:clamp(60px,12.5vw,176px);line-height:.82;letter-spacing:.01em;font-style:italic;
+  background:linear-gradient(100deg,var(--neon1) 0%,var(--neon2) 48%,var(--neon3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,61,127,.45)) drop-shadow(0 6px 30px rgba(138,63,252,.35));padding-right:.06em}
+#start .title .ttl-tag{font:700 clamp(13px,1.4vw,16px)/1 var(--font);font-style:normal;letter-spacing:.42em;text-transform:uppercase;color:#fff;opacity:.88;display:flex;align-items:center;gap:14px}
+#start .title .ttl-tag::before{content:"";width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--neon1),var(--neon2))}
+#start .sub{color:#c6c8d6}
+#go{background:linear-gradient(90deg,var(--neon1) 0%,var(--neon2) calc(var(--p,100%)),#2a2b3a var(--p,100%) 100%);box-shadow:0 10px 34px rgba(255,61,127,.35)}
+#go:not(:disabled)::after{color:#fff}
+#go:not(:disabled):hover{box-shadow:0 14px 40px rgba(255,61,127,.5)}
+#start .st-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+#start .st-ghost:hover{background:rgba(255,255,255,.08)}
+#start .st-load{color:#ffd0a0}
+#loading{color:#9a9cb0}
+#start .st-who{color:#c6c8d6}
+#start .st-cap span{color:#9a9cb0}
+#start .st-cap b{color:#fff}
+#start .st-segs button i{background:rgba(255,255,255,.2)}
+#start .st-segs button i::after{background:linear-gradient(90deg,var(--neon1),var(--neon2))}
+#menu .st-brand i{color:#ff3d7f}
 </style>
 </head>
 <body>
@@ -696,9 +725,9 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   <div class="st-bg" aria-hidden="true"></div>
   <div class="st-veil" aria-hidden="true"></div>
   <div class="st-main">
-    <div class="st-top"><span><b>Asphalte</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v59</button></div>
+    <div class="st-top"><span><b>Vyraze</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v60</button></div>
     <div class="st-hero">
-      <h1 class="title">Asphalte<i>.</i></h1>
+      <h1 class="title" aria-label="Vyraze"><span class="ttl">VYRAZE</span><em class="ttl-tag">La ville est à toi</em></h1>
       <p class="sub">Une grande ville, sa banlieue, une côte et des montagnes. Ton studio t'attend au centre-ville, ta voiture est garée devant. À toi de choisir : livraisons, courses, ou les coups de Mado, Sacha, Yanis et Karim.</p>
       <div class="st-cta"><button id="go" disabled style="--p:0%">Prendre le volant</button><button class="st-ghost" type="button" data-p="online">En ligne</button><button class="st-ghost" type="button" data-p="saves">Carrières</button><button class="st-ghost" type="button" data-p="keys">Commandes</button></div>
       <p class="st-who" id="st-who"></p>
@@ -735,6 +764,7 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   </div>
   <div class="st-panel" id="st-news" role="dialog" aria-label="Nouveautés"><button class="x" type="button" aria-label="Fermer">✕</button><h2>Nouveautés</h2>
     <ul class="st-news">
+      <li><b>Le jeu s'appelle maintenant Vyraze</b>, avec une nouvelle cover. Tes carrières et tes fichiers de sauvegarde sont gardés.</li>
       <li><b>10 nouvelles missions à plusieurs</b> (13 en tout) : colis à ramasser, filature, défense du garage, livraisons chrono, évasion avec la police, escorte d'un fourgon, docks, interception, ravitaillement et le coup final. Chaque mission réussie débloque la suivante.</li>
       <li><b>Monuments et quartiers :</b> 5 monuments (Arche du Centenaire, Tour de l'Horloge à l'heure du jeu, Kiosque à musique, Obélisque des Navigateurs, La Vague) sur des places dallées bordées de cafés, éclairés la nuit ; nom du quartier affiché en y entrant ; tout est sur la grande carte.</li>
       <li><b>Groupes en ligne :</b> invite tes potes dans ton groupe (En ligne → Inviter), lance une des 3 missions à plusieurs ; le chef valide les étapes, chacun touche la récompense. Cinématique d'intro et de fin (Espace pour passer).</li>
@@ -873,7 +903,7 @@ window.__CLIPS = /*__CLIPS__*/[];
 <div id="menu">
   <div class="st-wrap" role="dialog" aria-label="Menu et paramètres">
     <aside class="st-side">
-      <div class="st-brand">Asphalte<i>.</i><span>Pause</span></div>
+      <div class="st-brand">Vyraze<i>.</i><span>Pause</span></div>
       <nav class="st-nav" aria-label="Sections">
         <button type="button" data-tab="game" class="sel">Partie</button>
         <button type="button" data-tab="gfx">Graphismes</button>

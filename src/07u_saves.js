@@ -249,7 +249,7 @@ Object.assign(SaveSys, {
     if (!careers.some(c => c.id === Career.s.id)) careers.push(Career.s);
     return { kind: 'asphalte-sauvegarde', v: 1, exported: Date.now(), active: this.activeId, careers };
   },
-  fileName() { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return 'asphalte-sauvegarde-' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '-' + z(d.getHours()) + 'h' + z(d.getMinutes()) + '.json'; },
+  fileName() { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return 'vyraze-sauvegarde-' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '-' + z(d.getHours()) + 'h' + z(d.getMinutes()) + '.json'; },
   async exportFile() {
     if (HEADLESS || typeof document === 'undefined') return false;
     const data = JSON.stringify(this.bundle()), name = this.fileName();
@@ -257,7 +257,7 @@ Object.assign(SaveSys, {
     // 1) page publiée : capacité « downloads » de claude.ai
     try { if (window.claude && window.claude.use) { const dl = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 3000))]); if (dl) { await dl.save({ filename: name, data: new Blob([data], { type: 'application/json' }) }); done(); return true; } } } catch (e) { if (e && e.code === 'cancelled') return false; }
     // 2) iPad / iPhone : feuille de partage → « Enregistrer dans Fichiers »
-    try { const file = new File([data], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) { await navigator.share({ files: [file], title: 'Sauvegarde Asphalte' }); done(); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; }
+    try { const file = new File([data], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) { await navigator.share({ files: [file], title: 'Sauvegarde Vyraze' }); done(); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; }
     // 3) ordinateur : téléchargement
     try { const url = URL.createObjectURL(new Blob([data], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000); done(); return true; } catch (e) { UIHooks.toast('Impossible d\'enregistrer le fichier sur cet appareil'); return false; }
   },
@@ -269,10 +269,10 @@ Object.assign(SaveSys, {
   },
   /* charge un fichier de sauvegarde : chaque carrière plus récente que celle de l'appareil la remplace */
   importText(txt) {
-    let d; try { d = JSON.parse(txt); } catch (e) { return { ok: false, msg: 'ce n\'est pas une sauvegarde d\'Asphalte' }; }
+    let d; try { d = JSON.parse(txt); } catch (e) { return { ok: false, msg: 'ce n\'est pas une sauvegarde de Vyraze' }; }
     if (!d || d.kind !== 'asphalte-sauvegarde' || !Array.isArray(d.careers)) {
       if (d && d.v === 1 && d.cars) d = { kind: 'asphalte-sauvegarde', careers: [d], active: d.id };   // une carrière seule
-      else return { ok: false, msg: 'ce n\'est pas une sauvegarde d\'Asphalte' };
+      else return { ok: false, msg: 'ce n\'est pas une sauvegarde de Vyraze' };
     }
     const L = this.ls(); if (!L) return { ok: false, msg: 'stockage indisponible' };
     let n = 0, kept = 0;

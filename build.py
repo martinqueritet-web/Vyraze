@@ -31,7 +31,7 @@ if os.path.exists('vendor/clips/clips.json'):
         if os.path.exists(pj): c = dict(c, poster='data:image/jpeg;base64,' + base64.b64encode(open(pj, 'rb').read()).decode()); CLIPS.append(c)
 tpl = tpl.replace('/*__CLIPS__*/[]', json.dumps(CLIPS, ensure_ascii=False))
 t = tpl.replace('/*__GAME__*/\n', js)
-SINGLE = os.environ.get('ASPHALTE_SINGLE', '/mnt/user-data/outputs/asphalte.html')   # fichier unique (iPad, hors ligne) ; vide = ne pas l'écrire (Netlify)
+SINGLE = os.environ.get('ASPHALTE_SINGLE', '/mnt/user-data/outputs/vyraze.html')   # fichier unique (iPad, hors ligne) ; vide = ne pas l'écrire (Netlify)
 if SINGLE and os.path.isdir(os.path.dirname(SINGLE) or '.'): open(SINGLE, 'w').write(t)
 print('size KB', len(t) // 1024)
 # 2) v41 : version en plusieurs fichiers pour la page publiée (une page ne peut pas dépasser 16 Mo) :

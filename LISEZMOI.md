@@ -1,6 +1,6 @@
-# Asphalte — prototype de jeu en monde ouvert (Three.js / WebGL)
+# Vyraze — jeu en monde ouvert (Three.js / WebGL)
 
-Le jeu tient dans un seul fichier, `asphalte.html`. Il suffit de l'ouvrir dans un navigateur récent (Chrome, Edge, Firefox ou Safari) sur ordinateur, téléphone ou tablette. Three.js r128 se charge depuis cdnjs, donc une connexion internet est nécessaire au premier lancement.
+Anciennement « Asphalte ». Le jeu tient dans un seul fichier, `vyraze.html`. Il suffit de l'ouvrir dans un navigateur récent (Chrome, Edge, Firefox ou Safari) sur ordinateur, téléphone ou tablette. Three.js r128 se charge depuis cdnjs, donc une connexion internet est nécessaire au premier lancement.
 
 ## Commandes
 
@@ -121,6 +121,13 @@ Dans `build.py`, le chemin de sortie pointe vers `/mnt/user-data/outputs/asphalt
 - un trajet de 3 km en nature avec ponts, sans jamais passer sous le sol.
 
 ## Nouveautés de cette version (mesurées)
+
+### Version 60 : le jeu s'appelle Vyraze
+
+- Nouveau nom partout : écran d'accueil, menu, titre de la page, fichier `vyraze.html`, marque fictive des voitures « Vyraze Motors », la ville (aéroport, gare maritime), les personnages qui parlent, le fichier de sauvegarde `vyraze-sauvegarde-….json`.
+- **Sauvegardes conservées** : les clés internes du navigateur (`asphalte.*`) et le format des fichiers de sauvegarde (`asphalte-sauvegarde`) ne changent pas. Les anciennes carrières et les anciens fichiers se chargent tels quels.
+- Les identifiants du mode en ligne restent les mêmes : pas de coupure entre joueurs.
+- **Nouvelle cover** : écran d'accueil de nuit, logo VYRAZE en dégradé néon orange, rose et violet, sous-titre « La ville est à toi ». Les vidéos du jeu sont assombries derrière, et le bouton se remplit en dégradé pendant le chargement.
 
 ### Version 59 : 10 nouvelles missions à plusieurs, débloquées en chaîne
 

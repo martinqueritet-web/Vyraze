@@ -1,4 +1,4 @@
-# Maintenance automatique d'Asphalte
+# Maintenance automatique de Vyraze (anciennement Asphalte)
 
 Ce fichier est la consigne de la tâche planifiée qui met le jeu à jour chaque semaine. Il sert aussi à toute personne qui reprend le projet.
 
@@ -29,7 +29,7 @@ Ce fichier est la consigne de la tâche planifiée qui met le jeu à jour chaque
   - Tout nouveau champ de carrière passe par une migration de `SaveSchema` (`src/07z_life.js`) : on ajoute des champs sans en supprimer, la migration est idempotente et testée.
   - La copie de sécurité et le rollback existants restent en place.
 - Ne jamais reconstruire le jeu de zéro, ni supprimer une fonction qui marche.
-- Aucune marque réelle (voitures, armes, logos). La marque fictive est « Asphalte Motors ».
+- Aucune marque réelle (voitures, armes, logos). La marque fictive est « Vyraze Motors ».
 - Ressources externes : CC0, MIT ou CC-BY uniquement, avec les crédits dans `LISEZMOI.md`.
 - Jamais de clé `service_role` Supabase, ni de secret dans le dépôt. La clé publique anon seulement, dans `cloud.config.json` (ignoré par git).
 - L'adresse e-mail du joueur n'est jamais affichée ni envoyée ailleurs que dans la sauvegarde par e-mail.

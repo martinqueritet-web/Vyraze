@@ -75,7 +75,7 @@ const HubB = {
       g.fillStyle = '#ffffff'; g.fillRect(0, 256, 1024, 64); g.fillStyle = '#16314f'; g.font = 'bold 44px "Helvetica Neue", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AÉROPORT INTERNATIONAL D’ASPHALTE', 512, 290);
       g.fillStyle = '#16314f'; g.fillRect(0, 320, 512, 64); g.fillStyle = '#ffffff'; g.font = 'bold 38px Arial, sans-serif'; g.fillText('DÉPARTS  ✈', 256, 354);
       g.fillStyle = '#16314f'; g.fillRect(512, 320, 512, 64); g.fillStyle = '#ffffff'; g.fillText('ARRIVÉES  ✈', 768, 354);
-      g.fillStyle = '#ffffff'; g.fillRect(0, 384, 1024, 64); g.fillStyle = '#0f4b6e'; g.font = 'bold 44px Arial, sans-serif'; g.fillText('PORT D’ASPHALTE — GARE MARITIME', 512, 418);
+      g.fillStyle = '#ffffff'; g.fillRect(0, 384, 1024, 64); g.fillStyle = '#0f4b6e'; g.font = 'bold 44px Arial, sans-serif'; g.fillText('PORT DE VYRAZE — GARE MARITIME', 512, 418);
       g.fillStyle = '#e8e8e2'; g.fillRect(0, 448, 1024, 64); g.fillStyle = '#9b2320'; g.font = 'bold 42px Arial, sans-serif'; g.fillText('HÔTEL DE L’AÉROPORT  ★★★', 512, 482);
     });
     signs.wrapS = signs.wrapT = THREE.ClampToEdgeWrapping;

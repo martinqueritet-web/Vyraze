@@ -29,7 +29,7 @@ const Showroom = {
       const C = CAR_TYPES[t]; if (!C || !CAR_PRICE[t]) continue;
       const st = Places.stats(t), mass = C.drive && C.drive.mass || 1400;
       const handling = clamp(Math.round((1 - (mass - 1000) / 3000) * 60 + (C.W || 1.8) / (C.L || 4.5) * 90 - 10), 10, 100);
-      out.push({ id: t, brand: 'Asphalte Motors', model: C.name, category: cname, categoryId: cid, price: CAR_PRICE[t], level: CAR_LEVEL[t] || 1, availableColors: SR_COLORS.slice(),
+      out.push({ id: t, brand: 'Vyraze Motors', model: C.name, category: cname, categoryId: cid, price: CAR_PRICE[t], level: CAR_LEVEL[t] || 1, availableColors: SR_COLORS.slice(),
         performance: { t100: st.t100 || 0, vmax: Math.round(st.vmax || 0), mass: Math.round(mass) }, handling, model3d: t, ownership: Career.s.cars.filter(r => r.type === t).length });
     }
     return out;
@@ -97,7 +97,7 @@ const Showroom = {
     const ceil = new THREE.Mesh(new THREE.CircleGeometry(22, 48), new THREE.MeshStandardMaterial({ color: 0x0f1013, roughness: 1 })); ceil.rotation.x = Math.PI / 2; ceil.position.y = 9; S.add(ceil);
     for (let k = 0; k < 3; k++) { const pnl = new THREE.Mesh(new THREE.BoxGeometry(6 - k * 1.5, 0.05, 0.5), stripM); pnl.position.set(0, 8.9, -2 + k * 2); S.add(pnl); }
     // logo du hall (marque fictive du jeu)
-    const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 160; const lg = lc.getContext('2d'); lg.fillStyle = '#ffffff'; lg.font = '700 92px Inter, Arial, sans-serif'; lg.textAlign = 'center'; lg.textBaseline = 'middle'; lg.fillText('ASPHALTE MOTORS', 512, 80);
+    const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 160; const lg = lc.getContext('2d'); lg.fillStyle = '#ffffff'; lg.font = '700 92px Inter, Arial, sans-serif'; lg.textAlign = 'center'; lg.textBaseline = 'middle'; lg.fillText('VYRAZE MOTORS', 512, 80);
     const logo = new THREE.Mesh(new THREE.PlaneGeometry(10, 1.56), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lc), transparent: true })); logo.position.set(0, 6.4, -21.5); S.add(logo);
   },
   setCar(t) {

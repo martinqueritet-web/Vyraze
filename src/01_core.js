@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   ASPHALTE — prototype open world (Three.js r128 / WebGL)
+   VYRAZE (anciennement Asphalte) — prototype open world (Three.js r128 / WebGL)
    Module 01 : constantes, utilitaires, bruit, définition du monde
    ===================================================================== */
 const HEADLESS = (typeof window === 'undefined') || !!window.__HEADLESS;

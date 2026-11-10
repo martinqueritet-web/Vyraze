@@ -315,7 +315,7 @@ const Online = {
   /* ---------- QR code ---------- */
   isFile() { try { return typeof location !== 'undefined' && (location.protocol === 'file:' || !(window.claude && window.claude.use)); } catch (e) { return true; } },
   link() {
-    if (this.p2p || this.isFile()) return 'ASPHALTE ' + this.code;   // fichier HTML : le QR code donne le code à taper
+    if (this.p2p || this.isFile()) return 'VYRAZE ' + this.code;   // fichier HTML : le QR code donne le code à taper
     let base = 'https://claude.ai/artifact/XmamNP4swCZgapDFMMSvmr';
     return base + '#rejoindre=' + this.code;
   },
