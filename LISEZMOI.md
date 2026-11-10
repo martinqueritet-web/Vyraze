@@ -122,6 +122,23 @@ Dans `build.py`, le chemin de sortie pointe vers `/mnt/user-data/outputs/asphalt
 
 ## Nouveautés de cette version (mesurées)
 
+### Version 59 : 10 nouvelles missions à plusieurs, débloquées en chaîne
+
+- 13 missions de groupe en tout (`COOP_MISSIONS`, dans l'ordre de la chaîne) : Tournée express, Convoi de nuit, Casse de la banque, puis **Colis égarés, Filature, Le siège du garage, Livraison chrono, L'évasion, L'escorte, Nuit sur les docks, Interception, Ravitaillement, Le coup final**.
+- **Déblocage en chaîne** : chaque mission réussie débloque la suivante. C'est la progression du chef du groupe qui compte (`coopDone` de sa carrière). Les missions verrouillées s'affichent avec un cadenas et le nom de celle à réussir.
+- **Nouveaux objectifs** (tous validés par le chef) :
+  - `collect` : des caisses à ramasser autour d'un point. Chacun ramasse les siennes et le membre le signale au chef (`pget`). Caisses visibles en 3D et sur les cartes.
+  - `chase` : une voiture suit un trajet sur la grille des rues, de carrefour en carrefour, sur les tronçons qui existent.
+    - mode `catch` : rester près d'elle N secondes avant qu'elle s'échappe ;
+    - mode `escort` : rester tous autour du fourgon jusqu'au bout. Si tout le monde s'éloigne plus de 10 s, le fourgon est perdu.
+  - `hold` avec `waves` : défendre une zone contre des ennemis qui arrivent par vagues. Les ennemis sont retirés à la fin de l'étape.
+  - `limit` : chrono par étape, affiché. Si le temps est écoulé, la mission échoue.
+  - `police` : l'étape lance la police (N étoiles) chez chaque membre.
+- Bandeau d'étape en haut de l'écran pour tous les membres : objectif, compteur et chrono.
+- Échecs expliqués à tout le groupe (« Temps écoulé », « La voiture s'est échappée », « Le fourgon a été perdu »). Pas de récompense en cas d'échec.
+- Les données du réseau (colis, trajets) sont vérifiées avant usage : nombres, tailles maximales.
+- Test : `tests/coop2.js` (33 vérifications, passé avec plusieurs tirages au hasard).
+
 ### Version 58 : monuments, quartiers, places publiques (lot 6)
 
 - `src/04s_monuments.js` (Monuments, Districts).

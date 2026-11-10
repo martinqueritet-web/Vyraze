@@ -74,16 +74,47 @@ const Cine = {
   skip() { if (this.on) this.stop(); },
 };
 
+/* v59 : 13 missions dans l'ordre de la chaîne : chacune réussie débloque la suivante (progression du chef du groupe) */
 const COOP_MISSIONS = [
+  { id: 'tournee', title: 'Tournée express', description: 'Trois points de livraison à atteindre le plus vite possible, à plusieurs.', difficulty: 1, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'goto', target: 'near', r: 20, label: 'Livraison 1' }, { type: 'goto', target: 'near', r: 20, label: 'Livraison 2' }, { type: 'goto', target: 'near', r: 20, label: 'Livraison 3' }],
+    rewards: { money: 4000, xp: 300 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
   { id: 'convoi', title: 'Convoi de nuit', description: 'Retrouvez-vous, escortez la marchandise jusqu\'au dépôt, puis tenez la position.', difficulty: 2, minimumPlayers: 2, maximumPlayers: 4,
     objectives: [{ type: 'gather', target: 'leader', r: 25, label: 'Rejoindre le chef' }, { type: 'goto', target: 'industry|port|garage', r: 30, label: 'Aller au dépôt' }, { type: 'hold', target: 'same', r: 35, secs: 30, label: 'Tenir la position 30 s (tous sur place)' }],
     rewards: { money: 6000, xp: 400 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
   { id: 'casse', title: 'Le casse de la banque', description: 'Repérage devant la banque, attente du signal ensemble, puis fuite jusqu\'à la planque.', difficulty: 3, minimumPlayers: 2, maximumPlayers: 4,
     objectives: [{ type: 'goto', target: 'bank|club', r: 25, label: 'Aller devant la banque' }, { type: 'hold', target: 'same', r: 25, secs: 20, label: 'Attendre le signal ensemble (20 s)' }, { type: 'goto', target: 'far', r: 30, label: 'Fuir jusqu\'à la planque' }],
     rewards: { money: 12000, xp: 800 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
-  { id: 'tournee', title: 'Tournée express', description: 'Trois points de livraison à atteindre le plus vite possible, à plusieurs.', difficulty: 1, minimumPlayers: 2, maximumPlayers: 4,
-    objectives: [{ type: 'goto', target: 'near', r: 20, label: 'Livraison 1' }, { type: 'goto', target: 'near', r: 20, label: 'Livraison 2' }, { type: 'goto', target: 'near', r: 20, label: 'Livraison 3' }],
-    rewards: { money: 4000, xp: 300 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'colis', title: 'Colis égarés', description: 'Un camion a semé sa cargaison : retrouvez les 4 colis dans le quartier avant la fin du chrono, puis livrez-les au dépôt.', difficulty: 1, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'collect', target: 'near', n: 4, spread: 200, limit: 240, label: 'Ramasser les colis (4 min)' }, { type: 'goto', target: 'garage|industry|port', r: 30, label: 'Livrer au dépôt' }],
+    rewards: { money: 5000, xp: 350 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'filature', title: 'Filature', description: 'Une berline suspecte vient de démarrer : rattrapez-la et restez dans son sillage sans la perdre.', difficulty: 2, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'chase', target: 'leader', mode: 'catch', speed: 11, r: 25, secs: 15, label: 'Rester près de la berline (15 s)' }, { type: 'goto', target: 'far', r: 30, label: 'Faire ton rapport à la planque' }],
+    rewards: { money: 6500, xp: 450 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'siege', title: 'Le siège du garage', description: 'Une bande veut reprendre le garage. Allez-y et tenez bon jusqu\'à l\'arrivée des renforts.', difficulty: 2, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'goto', target: 'garage|industry', r: 30, label: 'Rejoindre le garage' }, { type: 'hold', target: 'same', r: 32, secs: 60, waves: 3, label: 'Défendre le garage (60 s)' }],
+    rewards: { money: 7500, xp: 500 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'chrono', title: 'Livraison chrono', description: 'Trois clients pressés, 70 secondes pour chaque livraison. Le premier arrivé valide.', difficulty: 2, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'goto', target: 'near', r: 20, limit: 70, label: 'Livraison 1 (70 s)' }, { type: 'goto', target: 'near', r: 20, limit: 70, label: 'Livraison 2 (70 s)' }, { type: 'goto', target: 'near', r: 20, limit: 70, label: 'Livraison 3 (70 s)' }],
+    rewards: { money: 7000, xp: 500 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'evasion', title: 'L\'évasion', description: 'Le groupe est repéré : regroupez-vous, semez la police jusqu\'à la planque, puis faites-vous oublier.', difficulty: 3, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'gather', target: 'leader', r: 25, label: 'Se regrouper' }, { type: 'goto', target: 'far', r: 35, police: 3, label: 'Fuir jusqu\'à la planque (3 étoiles)' }, { type: 'hold', target: 'same', r: 30, secs: 15, label: 'Se faire oublier ensemble (15 s)' }],
+    rewards: { money: 9000, xp: 650 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'escorte', title: 'L\'escorte', description: 'Un fourgon blindé traverse la ville : restez tous autour de lui jusqu\'au bout du trajet.', difficulty: 3, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'chase', target: 'leader', mode: 'escort', speed: 9, r: 45, label: 'Escorter le fourgon (tous à moins de 45 m)' }],
+    rewards: { money: 10000, xp: 700 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'docks', title: 'Nuit sur les docks', description: 'Récupérez la marchandise sur les quais avant l\'arrivée de la bande rivale, puis tenez la zone.', difficulty: 3, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'goto', target: 'port|industry', r: 30, label: 'Aller sur les quais' }, { type: 'collect', target: 'same', n: 5, spread: 80, limit: 180, label: 'Ramasser les caisses (3 min)' }, { type: 'hold', target: 'same', r: 35, secs: 45, waves: 4, label: 'Tenir les quais (45 s)' }],
+    rewards: { money: 12000, xp: 850 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'interception', title: 'Interception', description: 'Une voiture rapide transporte une mallette : interceptez-la avant qu\'elle sorte de la ville, puis disparaissez.', difficulty: 4, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'chase', target: 'leader', mode: 'catch', speed: 15, r: 18, secs: 10, label: 'Coincer la voiture (10 s à moins de 18 m)' }, { type: 'goto', target: 'far', r: 35, police: 2, label: 'Disparaître (2 étoiles)' }],
+    rewards: { money: 14000, xp: 950 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'ravitaillement', title: 'Ravitaillement', description: 'Six caisses de ravitaillement sont tombées dans toute la zone : partagez-vous le travail, puis retrouvez-vous au point de départ.', difficulty: 4, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'collect', target: 'leader', n: 6, spread: 420, limit: 360, label: 'Ramasser les 6 caisses (6 min)' }, { type: 'gather', target: 'start', r: 30, label: 'Revenir tous au point de départ' }],
+    rewards: { money: 15000, xp: 1000 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
+  { id: 'final', title: 'Le coup final', description: 'Le grand final : prendre la banque, tenir face aux vigiles, échapper à la police et se cacher ensemble.', difficulty: 5, minimumPlayers: 2, maximumPlayers: 4,
+    objectives: [{ type: 'goto', target: 'bank|club', r: 25, label: 'Aller à la banque' }, { type: 'hold', target: 'same', r: 25, secs: 60, waves: 5, label: 'Tenir pendant le casse (60 s)' }, { type: 'goto', target: 'far', r: 35, police: 4, limit: 240, label: 'Fuir avant 4 min (4 étoiles)' }, { type: 'hold', target: 'same', r: 30, secs: 20, label: 'Se cacher ensemble (20 s)' }],
+    rewards: { money: 25000, xp: 2000 }, cinematicSequence: 'coop_intro', completionConditions: 'all_objectives' },
 ];
 const COOP_BY_ID = Object.fromEntries(COOP_MISSIONS.map(m => [m.id, m]));
 
@@ -122,7 +153,8 @@ const Party = {
     if (e.k === 'pref' && e.to === this.me()) { UIHooks.toast(r.name + ' a refusé l\'invitation'); return true; }
     if (e.k === 'pleave' && e.to === this.me() && this.isLeader()) { this.p.members = this.p.members.filter(m => m !== r.peer); Online.sys(r.name + ' a quitté le groupe'); this.publish(); return true; }
     if (e.k === 'pstart' && this.p && r.peer === this.p.leaderId) { this.startLocal(e); return true; }
-    if (e.k === 'pdone' && this.p && r.peer === this.p.leaderId) { this.reward(e.mid, e.ok); return true; }
+    if (e.k === 'pdone' && this.p && r.peer === this.p.leaderId) { this.reward(e.mid, e.ok, typeof e.why === 'string' ? e.why.slice(0, 40) : ''); return true; }
+    if (e.k === 'pget' && this.isLeader() && this.mission && this.inParty(r.peer) && e.s === this.mission.step) { if ((e.n | 0) >= 0 && (e.n | 0) < 8) this.gotItem(e.n | 0); return true; }
     return false;
   },
   /* présence d'un joueur reçue : je recopie le groupe dont je suis membre (chef = autorité) */
@@ -153,7 +185,7 @@ const Party = {
     let prev = at;
     M.objectives.forEach((o, i) => {
       let q = null;
-      if (o.target === 'leader') q = { x: at.x, z: at.z };
+      if (o.target === 'leader' || o.target === 'start') q = { x: at.x, z: at.z };
       else if (o.target === 'same') q = pts[i - 1] || prev;
       else if (o.target === 'near') { const a = (i * 2.1 + (at.x + at.z) * 0.001) % 6.283; q = { x: prev.x + Math.cos(a) * (350 + i * 80), z: prev.z + Math.sin(a) * (350 + i * 80) }; }
       else if (o.target === 'far') { const a = Math.atan2(prev.z - at.z, prev.x - at.x) + 0.8; q = { x: prev.x + Math.cos(a) * 900, z: prev.z + Math.sin(a) * 900 }; }
@@ -167,20 +199,21 @@ const Party = {
     if (this.p.members.length < M.minimumPlayers) return { ok: false, why: 'Il faut au moins ' + M.minimumPlayers + ' joueurs dans le groupe' };
     if (this.p.members.length > M.maximumPlayers) return { ok: false, why: 'Maximum ' + M.maximumPlayers + ' joueurs' };
     if (this.mission) return { ok: false, why: 'Une mission est déjà en cours' };
+    if (!this.unlocked(M.id)) return { ok: false, why: 'Mission verrouillée : réussis d\'abord « ' + this.prevOf(M.id).title + ' »' };
     return { ok: true };
   },
   start(mid) {
     const M = COOP_BY_ID[mid]; if (!M) return { ok: false, why: 'Mission inconnue' };
     const c = this.canStart(M); if (!c.ok) return c;
     const at = Game.focusPos(), pts = this.pointsFor(M, at);
-    const e = { k: 'pstart', mid, pts: pts.map(p => [Math.round(p.x), Math.round(p.z)]), ax: Math.round(at.x), az: Math.round(at.z), ayaw: +(Foot.yaw || 0).toFixed(2) };
+    const e = { k: 'pstart', mid, pts: pts.map(p => [Math.round(p.x), Math.round(p.z)]), ax: Math.round(at.x), az: Math.round(at.z), ayaw: +(Foot.yaw || 0).toFixed(2), x: this.extras(M, pts, (Date.now() & 0xffff) + 1) };
     Online.ev(e); this.startLocal(e); return { ok: true };
   },
   startLocal(e) {
     const M = COOP_BY_ID[e.mid]; if (!M || !Array.isArray(e.pts)) return;
-    this.mission = { id: e.mid, step: 0, pts: e.pts.map(p => ({ x: +p[0], z: +p[1] })), holdT: 0, t: 0 };
+    this.cleanStep(); this.mission = { id: e.mid, step: 0, pts: e.pts.map(p => ({ x: +p[0], z: +p[1] })), holdT: 0, t: 0, st: 0, got: 0, x: this.sanitizeExtras(e.x, M) };
     if (this.p) { this.p.partyStatus = 'mission'; this.p.activeMission = { id: e.mid, step: 0 }; }
-    Route.set(this.mission.pts[0].x, this.mission.pts[0].z);
+    this.enterStep();
     Cine.play(M.cinematicSequence, { x: +e.ax, z: +e.az, yaw: +e.ayaw || 0 }, { title: M.title, brief: M.description });
     this.ui();
   },
@@ -189,11 +222,15 @@ const Party = {
   update(dt) {
     const m = this.mission; if (!m || !this.p) return;
     m.t += dt;
-    if (this.p.activeMission && !this.isLeader() && this.p.activeMission.step !== m.step) { m.step = this.p.activeMission.step; const q = m.pts[m.step]; if (q) Route.set(q.x, q.z); }
+    if (this.p.activeMission && !this.isLeader()) { const am = this.p.activeMission; if (am.step !== m.step) { m.step = am.step; this.enterStep(); } if (am.got !== undefined) m.got = am.got | 0; }
+    m.st += dt; this.local(dt);
     if (!this.isLeader()) return;
     const M = COOP_BY_ID[m.id], o = M.objectives[m.step], q = m.pts[m.step]; if (!o || !q) return;
-    const P = this.positions(), dist = P.map(p => Math.hypot(p.x - q.x, p.z - q.z));
-    let done = false;
+    if (o.limit && m.st > o.limit) { this.fail('Temps écoulé'); return; }
+    const P = this.positions(); let done = false;
+    if (o.type === 'chase') { const r = this.chaseUpdate(m, o, P, dt); if (r === 'fail') return; done = r === 'done'; if (done) this.advance(); return; }
+    if (o.type === 'collect') { const S = m.x && m.x.items && m.x.items[m.step]; if (!S) { this.advance(); return; } for (const p of P) S.forEach((c, i) => { if (!(m.got >> i & 1) && Math.hypot(p.x - c[0], p.z - c[1]) < 4.5) this.gotItem(i); }); if (m.got === (1 << S.length) - 1) this.advance(); return; }
+    const dist = P.map(p => Math.hypot(p.x - q.x, p.z - q.z));
     if (o.type === 'goto') done = dist.some(d => d < o.r);
     else if (o.type === 'gather') done = P.length >= M.minimumPlayers && dist.every(d => d < o.r);
     else if (o.type === 'hold') { if (dist.every(d => d < o.r)) m.holdT += dt; else m.holdT = Math.max(0, m.holdT - dt * 2); done = m.holdT >= o.secs; }
@@ -202,15 +239,15 @@ const Party = {
   advance() {
     const m = this.mission, M = COOP_BY_ID[m.id]; m.step++; m.holdT = 0;
     if (m.step >= M.objectives.length) { Online.ev({ k: 'pdone', mid: m.id, ok: 1 }); this.reward(m.id, 1); return; }
-    this.p.activeMission = { id: m.id, step: m.step }; const q = m.pts[m.step]; Route.set(q.x, q.z);
+    m.got = 0; this.p.activeMission = { id: m.id, step: m.step, got: 0 }; this.enterStep();
     Online.sys('Objectif atteint : ' + M.objectives[m.step - 1].label); this.publish();
   },
-  reward(mid, ok) {
+  reward(mid, ok, why) {
     const M = COOP_BY_ID[mid], m = this.mission; if (!M || !m || m.id !== mid) return;
-    const P = Game.focusPos(), last = m.pts[m.pts.length - 1];
-    this.mission = null; if (this.p) { this.p.partyStatus = 'idle'; this.p.activeMission = null; }
-    Route.clear && Route.clear();
-    if (!ok) { UIHooks.toast('Mission annulée'); this.ui(); return; }
+    const P = Game.focusPos();
+    this.cleanStep(); this.mission = null; if (this.p) { this.p.partyStatus = 'idle'; this.p.activeMission = null; }
+    Route.clear && Route.clear(); this.hud();
+    if (!ok) { UIHooks.toast(why ? 'Mission échouée : ' + why : 'Mission annulée'); this.publish(); return; }
     const s = Career.s, cd = s.coopDone || (s.coopDone = {}); cd[mid] = (cd[mid] || 0) + 1;
     Career.earn(M.rewards.money, M.rewards.xp, 'Mission en groupe : ' + M.title); Career.save();
     Cine.play('coop_outro', { x: P.x, z: P.z, yaw: Foot.yaw || 0 }, { reward: '+' + fmtEur(M.rewards.money) + ' et ' + M.rewards.xp + ' XP chacun.' });
@@ -218,9 +255,9 @@ const Party = {
   },
   abort() { if (!this.mission) return; if (this.isLeader()) Online.ev({ k: 'pdone', mid: this.mission.id, ok: 0 }); this.reward(this.mission.id, 0); },
   /* ---------- carte ---------- */
-  target() { const m = this.mission; return m && m.pts[m.step] ? { x: m.pts[m.step].x, z: m.pts[m.step].z, label: COOP_BY_ID[m.id].objectives[m.step].label } : null; },
-  drawMini(g, T, dpr) { const q = this.target(); if (!q) return; const [a, b] = T(q.x, q.z); g.fillStyle = '#8a3ffc'; g.strokeStyle = '#fff'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(a, b, 7 * dpr, 0, 7); g.fill(); g.stroke(); },
-  drawBig(g, sx, sy, dpr) { const q = this.target(); if (!q) return; const a = sx(q.x), b = sy(q.z); g.fillStyle = '#8a3ffc'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * dpr; g.beginPath(); g.arc(a, b, 10 * dpr, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#111'; g.font = `700 ${12 * dpr}px Inter, sans-serif`; g.textAlign = 'center'; g.fillText(q.label, a, b - 15 * dpr); },
+  target() { const m = this.mission; if (!m || !m.pts[m.step]) return null; const o = COOP_BY_ID[m.id].objectives[m.step], c = o.type === 'chase' ? this.chasePos(m) : null; return c ? { x: c.x, z: c.z, label: o.label } : { x: m.pts[m.step].x, z: m.pts[m.step].z, label: o.label }; },
+  drawMini(g, T, dpr) { this.drawItems(g, T, dpr, 4); const q = this.target(); if (!q) return; const [a, b] = T(q.x, q.z); g.fillStyle = '#8a3ffc'; g.strokeStyle = '#fff'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(a, b, 7 * dpr, 0, 7); g.fill(); g.stroke(); },
+  drawBig(g, sx, sy, dpr) { this.drawItems(g, (x, z) => [sx(x), sy(z)], dpr, 6); const q = this.target(); if (!q) return; const a = sx(q.x), b = sy(q.z); g.fillStyle = '#8a3ffc'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * dpr; g.beginPath(); g.arc(a, b, 10 * dpr, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#111'; g.font = `700 ${12 * dpr}px Inter, sans-serif`; g.textAlign = 'center'; g.fillText(q.label, a, b - 15 * dpr); },
   /* ---------- interface (onglet En ligne) ---------- */
   html() {
     if (!Online.on) return '';
@@ -229,8 +266,8 @@ const Party = {
     h += this.invites.map((v, i) => `<div class="pt-inv"><span>${esc(v.name)} t'invite dans son groupe</span><button type="button" data-pt="acc" data-i="${i}">Accepter</button><button type="button" data-pt="ref" data-i="${i}" class="ghost">Refuser</button></div>`).join('');
     if (this.p) {
       h += '<div class="pt-mem">' + this.p.members.map(mm => `<div><b>${esc(this.nameOf(mm))}</b>${mm === this.p.leaderId ? ' <em>chef</em>' : ''}${this.isLeader() && mm !== this.me() ? ` <button type="button" data-pt="lead" data-p="${mm}" class="ghost">Nommer chef</button><button type="button" data-pt="kick" data-p="${mm}" class="ghost">Retirer</button>` : ''}</div>`).join('') + '</div>';
-      if (M) h += `<p class="pt-ms"><b>${esc(M.title)}</b> — étape ${m.step + 1} / ${M.objectives.length} : ${esc(M.objectives[m.step] ? M.objectives[m.step].label : '')}${M.objectives[m.step] && M.objectives[m.step].type === 'hold' ? ' (' + Math.round(m.holdT) + ' / ' + M.objectives[m.step].secs + ' s)' : ''}</p>${this.isLeader() ? '<button type="button" data-pt="abort" class="ghost">Annuler la mission</button>' : ''}`;
-      else if (this.isLeader()) h += '<h4>Missions en groupe</h4>' + COOP_MISSIONS.map(x => `<div class="pt-mis"><div><b>${esc(x.title)}</b><span>${esc(x.description)} · ${x.minimumPlayers} à ${x.maximumPlayers} joueurs · difficulté ${'★'.repeat(x.difficulty)} · ${fmtEur(x.rewards.money)} et ${x.rewards.xp} XP chacun${(Career.s.coopDone || {})[x.id] ? ' · réussie ' + Career.s.coopDone[x.id] + ' fois' : ''}</span></div><button type="button" data-pt="go" data-m="${x.id}">Lancer</button></div>`).join('');
+      if (M) h += `<p class="pt-ms"><b>${esc(M.title)}</b> — étape ${m.step + 1} / ${M.objectives.length} : ${esc(this.stepText())}</p>${this.isLeader() ? '<button type="button" data-pt="abort" class="ghost">Annuler la mission</button>' : ''}`;
+      else if (this.isLeader()) h += '<h4>Missions en groupe</h4>' + `<p class="pt-ms">${this.doneCount()} / ${COOP_MISSIONS.length} réussies · chaque mission réussie débloque la suivante.</p>` + COOP_MISSIONS.map((x, k) => { const lock = !this.unlocked(x.id); return `<div class="pt-mis${lock ? ' lock' : ''}"><div><b>${k + 1}. ${esc(x.title)}</b><span>${lock ? 'Verrouillée : réussis « ' + esc(this.prevOf(x.id).title) + ' »' : esc(x.description) + ' · ' + x.minimumPlayers + ' à ' + x.maximumPlayers + ' joueurs · difficulté ' + '★'.repeat(x.difficulty) + ' · ' + fmtEur(x.rewards.money) + ' et ' + x.rewards.xp + ' XP chacun' + ((Career.s.coopDone || {})[x.id] ? ' · réussie ' + Career.s.coopDone[x.id] + ' fois' : '')}</span></div>${lock ? '<span class="pt-lock">🔒</span>' : `<button type="button" data-pt="go" data-m="${x.id}">Lancer</button>`}</div>`; }).join('');
       else h += '<p class="pt-ms">Le chef choisit la mission.</p>';
       h += '<button type="button" data-pt="leave" class="ghost">Quitter le groupe</button>';
     } else h += '<p class="pt-ms">Invite un joueur de la partie pour former un groupe (bouton « Inviter » à côté de son nom).</p>';
@@ -248,3 +285,149 @@ const Party = {
   },
   ui() { if (typeof Online !== 'undefined') Online.ui(); },
 };
+
+/* =====================================================================
+   v59 : chaîne de déblocage, nouveaux objectifs (poursuite, escorte, défense, ramassage, chrono, fuite),
+   affichage de l'étape en cours
+   ===================================================================== */
+Object.assign(Party, {
+  /* ---------- déblocage en chaîne (progression du chef) ---------- */
+  doneCount() { const cd = (Career.s && Career.s.coopDone) || {}; return COOP_MISSIONS.filter(x => cd[x.id]).length; },
+  prevOf(id) { const k = COOP_MISSIONS.findIndex(x => x.id === id); return k > 0 ? COOP_MISSIONS[k - 1] : null; },
+  unlocked(id) { const pv = this.prevOf(id); if (!pv) return true; const cd = (Career.s && Career.s.coopDone) || {}; return !!cd[pv.id] || !!cd[id]; },
+  /* ---------- données tirées au départ par le chef : colis et trajets ---------- */
+  extras(M, pts, seed) {
+    let s = seed >>> 0 || 1; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const x = { items: {}, paths: {} };
+    M.objectives.forEach((o, i) => {
+      const q = pts[i];
+      if (o.type === 'collect') { const L = []; for (let k = 0; k < (o.n || 4) && L.length < 8; k++) { let c = null; for (let t = 0; t < 12 && !c; t++) { const a = R() * 6.283, d = (0.25 + 0.75 * Math.sqrt(R())) * (o.spread || 150); const p = { x: q.x + Math.cos(a) * d, z: q.z + Math.sin(a) * d }; if (typeof pedOutOfBld === 'function') pedOutOfBld(p); if (!World.seaAt || !World.seaAt(p.x, p.z)) c = p; } if (c) L.push([Math.round(c.x), Math.round(c.z)]); } x.items[i] = L; }
+      if (o.type === 'chase') x.paths[i] = this.roadPath(q.x, q.z, o.mode === 'escort' ? 12 : 16, R);
+    });
+    return x;
+  },
+  sanitizeExtras(x, M) {   // ce qui vient du réseau est vérifié (nombres, tailles)
+    const out = { items: {}, paths: {} }; if (!x || typeof x !== 'object') return out;
+    const pts = (a, n) => Array.isArray(a) ? a.slice(0, n).filter(p => Array.isArray(p) && isFinite(p[0]) && isFinite(p[1])).map(p => [+p[0], +p[1]]) : [];
+    M.objectives.forEach((o, i) => { if (o.type === 'collect' && x.items) out.items[i] = pts(x.items[i], 8); if (o.type === 'chase' && x.paths) out.paths[i] = pts(x.paths[i], 40); });
+    return out;
+  },
+  /* trajet sur la grille des rues : de carrefour en carrefour, sans demi-tour, uniquement sur les tronçons qui existent */
+  roadPath(x, z, n, R) {
+    const ok = (a, b, da, db) => { try { return da !== 0 ? World.segExists(b, Math.min(a, a + da), 1) : World.segExists(a, Math.min(b, b + db), 0); } catch (e) { return true; } };
+    const walk = (i, j) => {
+      let di = 0, dj = 0; const path = [[i * B, j * B]];
+      for (let k = 0; k < n; k++) {
+        const all = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => ok(i, j, a, b));
+        const dirs = all.filter(([a, b]) => !(a === -di && b === -dj && (di || dj)));
+        if (!all.length) break;
+        const pool = dirs.length ? dirs : all, straight = pool.find(([a, b]) => a === di && b === dj), d = straight && R() < 0.55 ? straight : pool[Math.floor(R() * pool.length)];
+        di = d[0]; dj = d[1]; i += di; j += dj; path.push([i * B, j * B]);
+      }
+      return path;
+    };
+    const i0 = Math.round(x / B), j0 = Math.round(z / B); let best = [[i0 * B, j0 * B]];
+    for (let r = 0; r <= 8 && best.length < n * 0.7; r++) for (let di = -r; di <= r; di++) for (let dj = -r; dj <= r; dj++) {   // carrefour de départ : le plus proche qui mène quelque part
+      if (Math.max(Math.abs(di), Math.abs(dj)) !== r || best.length >= n * 0.7) continue;
+      const p = walk(i0 + di, j0 + dj); if (p.length > best.length) best = p;
+    }
+    return best;
+  },
+  /* position de la voiture suivie : avance à vitesse constante sur le trajet, voie de droite */
+  chasePos(m) {
+    const o = COOP_BY_ID[m.id].objectives[m.step], P = m.x && m.x.paths && m.x.paths[m.step]; if (!P || P.length < 2) return null;
+    let d = Math.max(0, m.st - 3) * (o.speed || 10);
+    for (let k = 0; k < P.length - 1; k++) {
+      const a = P[k], b = P[k + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d <= L) { const u = d / L, dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L; return { x: a[0] + (b[0] - a[0]) * u - dz * 3.2, z: a[1] + (b[1] - a[1]) * u + dx * 3.2, yaw: Math.atan2(dx, dz), end: false }; }
+      d -= L;
+    }
+    const a = P[P.length - 2], b = P[P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L;
+    return { x: b[0] - dz * 3.2, z: b[1] + dx * 3.2, yaw: Math.atan2(dx, dz), end: true };
+  },
+  /* le chef juge la poursuite : « catch » = un membre reste près assez longtemps avant la fin du trajet ;
+     « escort » = tous près du fourgon jusqu'au bout (perdu s'ils s'éloignent tous plus de 10 s) */
+  chaseUpdate(m, o, P, dt) {
+    const c = this.chasePos(m); if (!c) return 'done';
+    const ds = P.map(p => Math.hypot(p.x - c.x, p.z - c.z));
+    if (o.mode === 'catch') {
+      if (ds.some(d => d < o.r)) m.holdT += dt; else m.holdT = Math.max(0, m.holdT - dt * 0.5);
+      if (m.holdT >= o.secs) return 'done';
+      if (c.end && m.st > 6) { this.fail('La voiture s\'est échappée'); return 'fail'; }
+      return '';
+    }
+    if (ds.every(d => d < o.r)) m.lostT = 0; else if (ds.every(d => d > Math.max(120, o.r * 2.5))) { m.lostT = (m.lostT || 0) + dt; if (m.lostT > 10) { this.fail('Le fourgon a été perdu'); return 'fail'; } }
+    if (ds.every(d => d < o.r)) m.holdT += dt;
+    return c.end && m.st > 6 && ds.some(d => d < o.r * 1.5) ? 'done' : '';
+  },
+  gotItem(i) {
+    const m = this.mission; if (!m || (m.got >> i & 1)) return;
+    m.got |= 1 << i; this.p.activeMission = { id: m.id, step: m.step, got: m.got };
+    const S = m.x.items[m.step] || []; Online.sys('Colis ramassé (' + this.popcount(m.got) + ' / ' + S.length + ')'); this.publish();
+  },
+  popcount(v) { let n = 0; while (v) { n += v & 1; v >>= 1; } return n; },
+  fail(why) { const m = this.mission; if (!m) return; Online.ev({ k: 'pdone', mid: m.id, ok: 0, why }); this.reward(m.id, 0, why); },
+  /* ---------- côté de chaque joueur : ramassage, renforts ennemis, police, objets visibles ---------- */
+  enterStep() {
+    const m = this.mission; if (!m) return; this.cleanStep(); m.st = 0; m.holdT = 0; m.lostT = 0; m.waveT = 4;
+    const o = COOP_BY_ID[m.id].objectives[m.step], q = m.pts[m.step]; if (!o) return;
+    if (o.type !== 'collect' && o.type !== 'chase' && q) Route.set(q.x, q.z); else if (Route.clear) Route.clear();
+    if (o.police && typeof Wanted !== 'undefined') Wanted.raise(o.police);
+    this.hud();
+  },
+  local(dt) {
+    const m = this.mission, o = COOP_BY_ID[m.id].objectives[m.step]; if (!o) return;
+    const P = Game.focusPos();
+    if (o.type === 'collect' && !this.isLeader()) { const S = m.x.items[m.step] || []; S.forEach((c, i) => { if (!(m.got >> i & 1) && !(m.sent >> i & 1) && Math.hypot(P.x - c[0], P.z - c[1]) < 4.5) { m.sent = (m.sent || 0) | 1 << i; /* « i » est réservé au numéro d'événement */ Online.ev({ k: 'pget', n: i, s: m.step }); UIHooks.toast('Colis ramassé'); } }); }
+    if (o.waves && typeof Hostiles !== 'undefined' && Hostiles.crowd !== null) {
+      const q = m.pts[m.step], d = Math.hypot(P.x - q.x, P.z - q.z);
+      this.ours = (this.ours || []).filter(h => h.state !== 'dead' && Hostiles.list.includes(h));
+      m.waveT -= dt;
+      if (d < 140 && m.waveT <= 0 && m.st < o.secs + 30) {
+        m.waveT = 16; const alive = this.ours.filter(h => h.state !== 'rag').length;
+        for (let k = 0; k < Math.min(o.waves, 6 - alive); k++) { const a = Math.random() * 6.283, h = Hostiles.spawn(q.x + Math.sin(a) * 34, q.z + Math.cos(a) * 34, a + Math.PI, { alert: true }); if (h) this.ours.push(h); }
+        if (this.ours.length) UIHooks.toast('Des ennemis arrivent !');
+      }
+    }
+    this.syncProps(); this._hudT = (this._hudT || 0) - dt; if (this._hudT <= 0) { this._hudT = 0.25; this.hud(); }
+  },
+  cleanStep() {
+    if (this.ours && typeof Hostiles !== 'undefined') { for (const h of this.ours) { const k = Hostiles.list.indexOf(h); if (k >= 0) { Hostiles.crowd.release(h.slot); Hostiles.list.splice(k, 1); } } this.ours = []; }
+    if (this.props) for (const o of this.props) o.visible = false;
+    if (this.mission) this.mission.sent = 0;
+  },
+  /* caisses et voiture suivie, visibles en 3D (géométrie partagée, aucune lumière ajoutée) */
+  syncProps() {
+    if (HEADLESS || typeof Game === 'undefined' || !Game.scene) return;
+    const m = this.mission, o = COOP_BY_ID[m.id].objectives[m.step];
+    if (!this.props) {
+      this.props = []; const g = new THREE.BoxGeometry(0.9, 0.7, 0.9), mat = new THREE.MeshStandardMaterial({ color: 0xa8742f, emissive: 0xffa630, emissiveIntensity: 0.22, roughness: 0.75 });
+      for (let k = 0; k < 8; k++) { const b = new THREE.Mesh(g, mat); b.visible = false; b.castShadow = true; Game.scene.add(b); this.props.push(b); }
+    }
+    const S = o.type === 'collect' ? (m.x.items[m.step] || []) : [], t = performance.now() / 1000;
+    this.props.forEach((b, i) => { const c = S[i]; b.visible = !!c && !(m.got >> i & 1); if (b.visible) { b.position.set(c[0], World.heightAt(c[0], c[1]) + 0.55 + Math.sin(t * 2 + i) * 0.12, c[1]); b.rotation.y = t * 0.8 + i; } });
+    if (o.type === 'chase') {
+      const c = this.chasePos(m);
+      if (!this.chaseCar || this.chaseKind !== o.mode) { if (this.chaseCar) Game.scene.remove(this.chaseCar.group); this.chaseCar = makeCarMesh(o.mode === 'escort' ? 'van' : 'sedan', o.mode === 'escort' ? 0x3d4a3f : 0x1d1f26); this.chaseKind = o.mode; if (typeof carMeshLOD === 'function') carMeshLOD(this.chaseCar, 0); Game.scene.add(this.chaseCar.group); }
+      const gr = this.chaseCar.group; gr.visible = !!c; if (c) { gr.position.set(c.x, World.heightAt(c.x, c.z), c.z); gr.rotation.y = c.yaw; }
+    } else if (this.chaseCar) this.chaseCar.group.visible = false;
+  },
+  drawItems(g, T, dpr, r) {
+    const m = this.mission; if (!m) return; const o = COOP_BY_ID[m.id].objectives[m.step]; if (!o || o.type !== 'collect') return;
+    (m.x.items[m.step] || []).forEach((c, i) => { if (m.got >> i & 1) return; const [a, b] = T(c[0], c[1]); g.fillStyle = '#c8913f'; g.strokeStyle = '#fff'; g.lineWidth = 1.5 * dpr; g.fillRect(a - r * dpr, b - r * dpr, 2 * r * dpr, 2 * r * dpr); g.strokeRect(a - r * dpr, b - r * dpr, 2 * r * dpr, 2 * r * dpr); });
+  },
+  stepText() {
+    const m = this.mission; if (!m) return ''; const o = COOP_BY_ID[m.id].objectives[m.step]; if (!o) return '';
+    let t = o.label;
+    if (o.type === 'collect') t += ' — ' + this.popcount(m.got) + ' / ' + (m.x.items[m.step] || []).length;
+    if (o.type === 'hold' || (o.type === 'chase' && o.mode === 'catch')) t += ' — ' + Math.floor(m.holdT) + ' / ' + o.secs + ' s';
+    if (o.limit) { const r = Math.max(0, Math.ceil(o.limit - m.st)); t += ' — reste ' + Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); }
+    return t;
+  },
+  hud() {
+    if (HEADLESS || typeof document === 'undefined') return; const el = document.getElementById('coophud'); if (!el) return;
+    const m = this.mission; if (!m) { el.hidden = true; return; }
+    const M = COOP_BY_ID[m.id], h = '<b>' + esc(M.title) + '</b><span>' + esc(this.stepText()) + '</span>';
+    el.hidden = false; if (el._h !== h) { el._h = h; el.innerHTML = h; }
+  },
+});

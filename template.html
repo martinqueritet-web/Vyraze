@@ -74,6 +74,11 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 body.touch #start .keys{display:none}
 #start .touchhelp{display:none;font-size:14px;color:#3a3f48;margin:0;line-height:1.55}
 body.touch #start .touchhelp{display:block}
+/* v59 : missions à plusieurs */
+#coophud{position:fixed;z-index:20;left:50%;transform:translateX(-50%);top:calc(92px + env(safe-area-inset-top,0px));max-width:min(560px,calc(100vw - 32px));padding:7px 14px;border-radius:12px;background:rgba(30,16,56,.78);color:#fff;text-align:center;pointer-events:none;font:500 13px/1.35 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#coophud[hidden]{display:none}
+#coophud b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#cdb4ff}
+.pt-mis.lock{opacity:.55}.pt-lock{font-size:18px;padding:0 6px}
 /* v58 : quartiers et monuments */
 #district{position:fixed;z-index:21;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));text-align:right;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;max-width:min(420px,calc(100vw - 32px))}
 #district.show{opacity:1;transform:none}
@@ -89,7 +94,7 @@ body.touch #start .touchhelp{display:block}
 #cine-sub{position:absolute;left:50%;bottom:calc(13vh + 10px);transform:translateX(-50%);max-width:min(760px,calc(100vw - 32px));text-align:center;color:#fff;font:500 clamp(15px,2.2vw,20px)/1.45 Inter,system-ui,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.8)}
 #cine-sub b{color:#ffd56b;margin-right:6px}
 #cine-skip{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));top:calc(11vh + 12px);font:600 12px Inter,system-ui,sans-serif;color:rgba(255,255,255,.85);background:rgba(0,0,0,.45);padding:6px 11px;border-radius:999px}
-body.cine-on #hud,body.cine-on .hud,body.cine-on #fhpw,body.cine-on #mapwrap,body.cine-on #b-menu,body.cine-on #b-inv,body.cine-on .tc,body.cine-on #onpill,body.cine-on #cluster,body.cine-on #prompt,body.cine-on #onchat{visibility:hidden}
+body.cine-on #hud,body.cine-on .hud,body.cine-on #fhpw,body.cine-on #mapwrap,body.cine-on #b-menu,body.cine-on #b-inv,body.cine-on .tc,body.cine-on #onpill,body.cine-on #cluster,body.cine-on #prompt,body.cine-on #onchat,body.cine-on #coophud{visibility:hidden}
 .pt-box{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(138,63,252,.07);border:1px solid rgba(138,63,252,.25)}
 .pt-box h3{margin:0 0 8px;font-size:15px}.pt-box h4{margin:12px 0 6px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#5a606b}
 .pt-box button,.pt-invb{appearance:none;border:1px solid rgba(20,22,26,.15);border-radius:999px;padding:6px 12px;font:600 12.5px Inter,system-ui,sans-serif;background:#8a3ffc;color:#fff;cursor:pointer;margin:2px 4px 2px 0}
@@ -691,7 +696,7 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   <div class="st-bg" aria-hidden="true"></div>
   <div class="st-veil" aria-hidden="true"></div>
   <div class="st-main">
-    <div class="st-top"><span><b>Asphalte</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v58</button></div>
+    <div class="st-top"><span><b>Asphalte</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v59</button></div>
     <div class="st-hero">
       <h1 class="title">Asphalte<i>.</i></h1>
       <p class="sub">Une grande ville, sa banlieue, une côte et des montagnes. Ton studio t'attend au centre-ville, ta voiture est garée devant. À toi de choisir : livraisons, courses, ou les coups de Mado, Sacha, Yanis et Karim.</p>
@@ -730,6 +735,7 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   </div>
   <div class="st-panel" id="st-news" role="dialog" aria-label="Nouveautés"><button class="x" type="button" aria-label="Fermer">✕</button><h2>Nouveautés</h2>
     <ul class="st-news">
+      <li><b>10 nouvelles missions à plusieurs</b> (13 en tout) : colis à ramasser, filature, défense du garage, livraisons chrono, évasion avec la police, escorte d'un fourgon, docks, interception, ravitaillement et le coup final. Chaque mission réussie débloque la suivante.</li>
       <li><b>Monuments et quartiers :</b> 5 monuments (Arche du Centenaire, Tour de l'Horloge à l'heure du jeu, Kiosque à musique, Obélisque des Navigateurs, La Vague) sur des places dallées bordées de cafés, éclairés la nuit ; nom du quartier affiché en y entrant ; tout est sur la grande carte.</li>
       <li><b>Groupes en ligne :</b> invite tes potes dans ton groupe (En ligne → Inviter), lance une des 3 missions à plusieurs ; le chef valide les étapes, chacun touche la récompense. Cinématique d'intro et de fin (Espace pour passer).</li>
       <li><b>Vêtements :</b> 18 articles (t-shirts, manteaux, robes, shorts, jupes, bottines, écharpes, sacs…) en plusieurs couleurs, essayés sur toi avant l'achat ; garde-robe et tenues enregistrées.</li>
@@ -820,6 +826,7 @@ window.__CLIPS = /*__CLIPS__*/[];
 <div id="ms-privacy" hidden role="dialog" aria-label="Confidentialité"><pre></pre><button type="button">Fermer</button></div>
 <div id="svbanner" hidden role="status"><span id="svb-txt">Enregistre ta partie dans un fichier pour ne jamais la perdre</span><button type="button" id="svb-save">Enregistrer</button><button type="button" id="svb-later" aria-label="Plus tard">Plus tard</button></div>
 <div id="district" aria-live="polite"></div>
+<div id="coophud" hidden></div>
 <div id="cine" hidden><div id="cine-fade"></div><div id="cine-sub"></div><div id="cine-skip">Passer (Espace ou toucher)</div></div>
 <div id="onchat"><div id="onchat-log" aria-live="polite"></div><div class="onchat-row"><input id="onchat-in" maxlength="140" autocomplete="off" placeholder="Message à la partie (Entrée pour envoyer)"><button type="button" id="onchat-send">Envoyer</button></div></div>
 <div class="hud" id="busted"><div>Interpellé<p>La police t'a arrêté. Tu repars libre.</p></div></div>
