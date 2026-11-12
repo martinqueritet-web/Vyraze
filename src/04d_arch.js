@@ -159,13 +159,26 @@ function texWallMat(m0) {
     sh.uniforms.uBldA = BldTex.U.uBldA; sh.uniforms.uBldN = BldTex.U.uBldN; sh.uniforms.uMatP = BldTex.U.uMatP;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aTUV; attribute float aLay; varying vec2 vTUV; varying float vLay; varying vec3 vTN; varying vec3 vTW;')
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvTUV = aTUV; vLay = aLay; vTN = normalize(mat3(modelMatrix) * objectNormal); vTW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vTUV; varying float vLay; varying vec3 vTN; varying vec3 vTW;' + BldTex.glsl() + '\nvec3 tTN = vec3(0.0, 0.0, 1.0); float tR = 0.85; float tK = 0.0;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vTUV; varying float vLay; varying vec3 vTN; varying vec3 vTW;' + BldTex.glsl() + '\nfloat w61h(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); } float w61n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(w61h(i), w61h(i + vec2(1.0, 0.0)), f.x), mix(w61h(i + vec2(0.0, 1.0)), w61h(i + vec2(1.0, 1.0)), f.x), f.y); }\nvec3 tTN = vec3(0.0, 0.0, 1.0); float tR = 0.85; float tK = 0.0;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         #ifdef BLD_TEX
         if (vLay > 0.5) { float lay = floor(vLay + 0.5) - 1.0; vec4 mp = uMatP[int(lay)]; vec2 uv = vTUV / mp.x;
           vec4 ta = texture(uBldA, vec3(uv, lay)), tn = texture(uBldN, vec3(uv, lay));
           diffuseColor.rgb = mix(ta.rgb, diffuseColor.rgb * ta.rgb / max(mp.z, 0.05), mp.y) * mix(1.0, tn.a, 0.85);
           vec2 nxy = tn.rg * 2.0 - 1.0; tTN = vec3(nxy, sqrt(max(0.0, 1.0 - dot(nxy, nxy)))); tR = tn.b; tK = 1.0 - smoothstep(150.0, 450.0, length(vTW - cameraPosition)); }
+        // v61 : patine des murs (coulures verticales, taches larges, pied de mur sali) : plus aucun mur uni « neuf »
+        { vec3 wn0 = normalize(vTN);
+          if (abs(wn0.y) < 0.6) {
+            float wu = dot(vTW.xz, vec2(-wn0.z, wn0.x)), wv = vTW.y;
+            float st = w61n(vec2(wu * 1.7, wv * 0.09)) * 0.65 + w61n(vec2(wu * 5.3, wv * 0.22)) * 0.35;
+            float bl = w61n(vec2(wu, wv) * 0.21 + 7.3);
+            float fine = w61n(vec2(wu, wv) * 2.6 + 3.1);
+            float wl = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+            float kk = (0.35 + 0.65 * smoothstep(0.25, 0.8, wl)) * (1.0 - smoothstep(260.0, 520.0, length(vTW - cameraPosition)));
+            float g = 0.20 * smoothstep(0.5, 0.92, st) + 0.13 * (bl - 0.45) + 0.05 * (fine - 0.5);
+            diffuseColor.rgb *= 1.0 - g * kk;
+            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.93, 0.90, 0.82), clamp(g * 2.2, 0.0, 1.0) * kk);
+          } }
         #endif`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         #ifdef BLD_TEX
@@ -180,7 +193,7 @@ function texWallMat(m0) {
         if (vLay > 0.5) { reflectedLight.indirectSpecular *= 0.3; reflectedLight.directSpecular *= 0.4; }
         #endif`);
   };
-  m.customProgramCacheKey = () => 'texwall' + (BldTex.enabled ? 't' : '');
+  m.customProgramCacheKey = () => 'texwall61' + (BldTex.enabled ? 't' : '');
   return m;
 }
 /* balcon : refusé s'il chevauche un balcon déjà posé (immeubles mitoyens décalés → dalles qui se battent) */

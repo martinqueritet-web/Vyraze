@@ -52,8 +52,11 @@ function initTextures() {
     noiseFill(g, w, h, [150, 150, 150], 50, 31, 1.2);
   });
   Tex.lawn = canvasTex(256, 256, (g, w, h) => {
-    noiseFill(g, w, h, [74, 112, 52], 26, 33, 1.3);
-    const R = rng(34); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + R() * 40 | 0},${100 + R() * 50 | 0},${40 + R() * 20 | 0},0.6)`; g.fillRect(R() * w, R() * h, 1, 2 + R() * 3); }
+    // v61 : pelouse de photo : vert olive peu saturé, brins clairs et foncés, quelques brins jaunis, plaques plus sèches
+    noiseFill(g, w, h, [72, 92, 50], 30, 33, 1.3);
+    const R = rng(34);
+    for (let i = 0; i < 14; i++) { const x = R() * w, y = R() * h, r = 18 + R() * 40, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, R() < 0.5 ? 'rgba(120,118,66,0.20)' : 'rgba(40,62,30,0.22)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 2600; i++) { const y = R(); g.fillStyle = y < 0.12 ? `rgba(${140 + R() * 40 | 0},${132 + R() * 30 | 0},${70 + R() * 20 | 0},0.5)` : `rgba(${48 + R() * 50 | 0},${72 + R() * 52 | 0},${30 + R() * 26 | 0},0.6)`; g.fillRect(R() * w, R() * h, 1, 2 + R() * 4); }
   });
   Tex.dirt = canvasTex(256, 256, (g, w, h) => {
     noiseFill(g, w, h, [122, 98, 70], 30, 41, 1.5);
@@ -431,8 +434,8 @@ function gndDetail(sh, layer, k, wetVar) {
 }
 /* v29 : trottoirs en dalles de béton (texture de sol), le motif d'origine sert de repli */
 function sidewalkShader(m) {
-  m.onBeforeCompile = (sh) => { if (GndTex.enabled) { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#ifndef GND_TEX\n#include <map_fragment>\n#else\n  diffuseColor.rgb *= 0.3;\n#endif'); gndDetail(sh, 'dalles', 1.0, null); } };
-  m.customProgramCacheKey = () => 'sidewalk' + (GndTex.enabled ? 'g' : '');
+  m.onBeforeCompile = (sh) => { if (GndTex.enabled) { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#ifndef GND_TEX\n#include <map_fragment>\n#else\n  diffuseColor.rgb *= vec3(0.232, 0.230, 0.224);\n#endif'); gndDetail(sh, 'dalles', 1.0, null); } };
+  m.customProgramCacheKey = () => 'sidewalk61' + (GndTex.enabled ? 'g' : '');
   return m;
 }
 function initMaterials() {
@@ -874,8 +877,8 @@ const SKY_GLSL = `
     float day = smoothstep(-0.18, 0.22, sunH);
     float night = 1.0 - smoothstep(-0.2, 0.05, sunH);
     // dégradé atmosphérique : zénith profond, voile blanc près de l'horizon
-    vec3 zen = mix(vec3(0.010,0.016,0.042), vec3(0.11,0.29,0.66), day);
-    vec3 hor = mix(vec3(0.045,0.055,0.09), vec3(0.66,0.78,0.90), day);
+    vec3 zen = mix(vec3(0.010,0.016,0.042), vec3(0.19,0.38,0.70), day);   // v61 : bleu de ciel de photo (moins saturé, plus clair)
+    vec3 hor = mix(vec3(0.045,0.055,0.09), vec3(0.74,0.82,0.90), day);
     float setF = exp(-abs(sunH)*6.0) * smoothstep(-0.3, 0.02, sunH);
     vec2 sd2 = normalize(uSun.xz + 1e-4);
     float tow = pow(max(dot(normalize(d.xz + 1e-4), sd2), 0.0), 3.0);

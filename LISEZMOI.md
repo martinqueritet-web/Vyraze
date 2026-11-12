@@ -122,6 +122,18 @@ Dans `build.py`, le chemin de sortie pointe vers `/mnt/user-data/outputs/asphalt
 
 ## Nouveautés de cette version (mesurées)
 
+### Version 61 : image « photo réaliste de jour » (lot 1 : lumière, ciel, sols, murs)
+
+- Ciel : bleu moins saturé et plus clair, horizon plus laiteux.
+- Exposition de jour baissée (0,95 → 0,86) : les trottoirs et murs clairs ne sont plus « brûlés ».
+- Étalonnage : couleurs vives calmées ; plus d'aberration chromatique (franges colorées sur les bords).
+- Reflets au sol : par temps sec, le bitume et l'herbe ne font plus miroir (les reflets restent sous la pluie).
+- Pelouse : vert olive, brins clairs, foncés et jaunis, plaques sèches.
+- Trottoirs : dalles de béton grises au lieu de crème.
+- Murs : patine calculée dans le shader (coulures verticales, taches larges), plus de mur uni.
+- Ombres : zone resserrée en Haute (78 m) et Ultra (92 m), donc plus fines près du joueur.
+- Restent à faire (lots suivants) : façades et fenêtres, voitures, personnages.
+
 ### Version 60 : le jeu s'appelle Vyraze
 
 - Nouveau nom partout : écran d'accueil, menu, titre de la page, fichier `vyraze.html`, marque fictive des voitures « Vyraze Motors », la ville (aéroport, gare maritime), les personnages qui parlent, le fichier de sauvegarde `vyraze-sauvegarde-….json`.

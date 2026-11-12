@@ -4,8 +4,8 @@
 const QUALITY = {
   low: { name: 'Basse', near: 1, lite: 2, regionR: 2, shadow: 0, shadowR: 0, traffic: 82, trafficR: 220, peds: 60, police: 7, pr: 1.0, fogFar: 1400, carHi: 14, carLo: 60, carFar: 220, crowdNear: 14, stream: 2.5, archLite: true, post: false, propR: 150, detailR: 230 },
   med: { name: 'Moyenne', near: 2, lite: 3, regionR: 3, shadow: 2048, shadowR: 62, traffic: 165, trafficR: 270, peds: 105, police: 10, pr: 1.25, fogFar: 2100, carHi: 22, carLo: 92, carFar: 320, crowdNear: 20, stream: 3.5, post: true, propR: 190, detailR: 260 },
-  high: { name: 'Haute', near: 2, lite: 4, regionR: 3, shadow: 4096, shadowR: 95, traffic: 285, trafficR: 300, peds: 180, police: 11, pr: 1.6, fogFar: 2800, carHi: 36, carLo: 135, carFar: 420, crowdNear: 26, stream: 4, post: true, propR: 240, detailR: 260 },
-  ultra: { name: 'Ultra', near: 2, lite: 4, regionR: 4, shadow: 4096, shadowR: 125, traffic: 360, trafficR: 340, peds: 225, police: 12, pr: 2.0, fogFar: 3300, carHi: 50, carLo: 180, carFar: 520, crowdNear: 34, stream: 5, post: true, propR: 300, detailR: 280 },
+  high: { name: 'Haute', near: 2, lite: 4, regionR: 3, shadow: 4096, shadowR: 78, traffic: 285, trafficR: 300, peds: 180, police: 11, pr: 1.6, fogFar: 2800, carHi: 36, carLo: 135, carFar: 420, crowdNear: 26, stream: 4, post: true, propR: 240, detailR: 260 },
+  ultra: { name: 'Ultra', near: 2, lite: 4, regionR: 4, shadow: 4096, shadowR: 92, traffic: 360, trafficR: 340, peds: 225, police: 12, pr: 2.0, fogFar: 3300, carHi: 50, carLo: 180, carFar: 520, crowdNear: 34, stream: 5, post: true, propR: 300, detailR: 280 },
 };
 const Q_ORDER = ['low', 'med', 'high', 'ultra'];
 /* v21 : mode « Fluidité » — même niveau de qualité, mais vue raccourcie : brouillard à 700 m, un seul anneau de secteurs détaillés,
@@ -270,7 +270,7 @@ const Game = {
     this.hemi.intensity = lerp(0.17, 0.62, day) * lerp(1, 0.85, W.rain);
     this.hemi.groundColor.setRGB(lerp(0.32, 0.36, day), lerp(0.22, 0.31, day), lerp(0.14, 0.25, day));   // la nuit, rebond orangé de l'éclairage public
     this.hemi.color.setRGB(lerp(0.22, 0.8, day), lerp(0.28, 0.87, day), lerp(0.5, 1, day));
-    if (this.renderer) this.renderer.toneMappingExposure = lerp(1.25, 0.95, day);
+    if (this.renderer) this.renderer.toneMappingExposure = lerp(1.25, 0.86, day);   // v61 : jour moins surexposé (trottoirs et murs blancs gardent leur matière)
     skyHorizonColor(sd.y, W.cloud, W.rain, this.scene.fog.color);
     if (this.renderer) this.renderer.setClearColor(this.scene.fog.color);
     this.scene.fog.near = lerp(260, 60, W.rain);

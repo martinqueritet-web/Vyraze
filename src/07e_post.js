@@ -92,7 +92,7 @@ const PostFX = {
             if (nw.y > 0.9) {
               vec3 v = normalize(P); vec3 r = reflect(v, n);
               float fres = pow(1.0 - max(0.0, dot(-v, n)), 5.0);
-              float k = uSSR * (uWet * (0.18 + 0.72 * fres) + (1.0 - uWet) * 0.22 * fres);
+              float k = uSSR * (uWet * (0.18 + 0.72 * fres) + (1.0 - uWet) * 0.05 * fres);   // v61 : à sec, le bitume et l'herbe ne font presque plus miroir
               if (k > 0.01) {
                 float t = 0.4; vec3 hit = vec3(-1.0); vec3 q;
                 for (int i = 0; i < 28; i++) {
@@ -130,7 +130,7 @@ const PostFX = {
             // hautes lumières adoucies, très léger grain : l'image ressemble moins à un jeu et plus à une photo de rue
             float l = lum(c);
             float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
-            c = mix(vec3(l), c, 0.94 - 0.12 * smoothstep(0.25, 0.7, sat) - 0.05 * uReal);
+            c = mix(vec3(l), c, 0.90 - 0.16 * smoothstep(0.22, 0.65, sat) - 0.05 * uReal);   // v61 : couleurs de photo, les teintes vives sont calmées
             if (uReal > 0.001) {   // v50 : étalonnage « caméra » : courbe filmique douce, ombres froides, lumières chaudes
               c = mix(c, c * c * (3.0 - 2.0 * c), 0.18 * uReal);
               c += uReal * (vec3(0.012, 0.006, -0.01) * smoothstep(0.45, 1.0, l) + vec3(-0.008, 0.002, 0.012) * (1.0 - smoothstep(0.0, 0.4, l)));
@@ -190,7 +190,7 @@ const PostFX = {
     const S = (typeof Settings !== 'undefined' && Settings.c) || {}, G = typeof Game !== 'undefined' ? Game : null;
     const k = G ? G.qKey : 'med', strong = !IS_TOUCH && (k === 'high' || k === 'ultra') && !(G && G.fluid);
     const real = S.look !== 'classic';
-    return { real, mb: real && strong && S.mblur !== false, ssr: real && strong && S.ssr !== false, rays: real && S.rays !== false && k !== 'low', sharp: real ? (IS_TOUCH ? 0.35 : 0.6) : 0, ca: real && !IS_TOUCH ? 0.012 : 0 };
+    return { real, mb: real && strong && S.mblur !== false, ssr: real && strong && S.ssr !== false, rays: real && S.rays !== false && k !== 'low', sharp: real ? (IS_TOUCH ? 0.35 : 0.6) : 0, ca: 0 };   // v61 : plus de franges colorées sur les bords (un vrai objectif n'en montre presque pas)
   },
   realFX(cam) {
     const u = this.mat.uniforms, F = this.fx();
