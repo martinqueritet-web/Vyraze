@@ -116,3 +116,67 @@ language sql security definer set search_path = public stable as $$
 $$;
 revoke all on function public.friend_request(text), public.friend_answer(uuid, boolean), public.my_friends() from public, anon;
 grant execute on function public.friend_request(text), public.friend_answer(uuid, boolean), public.my_friends() to authenticated;
+
+-- ===================== v64 : classements =====================
+-- un meilleur score par joueur et par classement ; lu et écrit seulement par les fonctions ci-dessous
+create table if not exists public.scores (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  board text not null check (board in ('circuit', 'fortune', 'poursuite', 'serie')),
+  value double precision not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, board)
+);
+alter table public.scores enable row level security;   -- aucune règle : accès direct interdit
+
+-- enregistre un score s'il bat le précédent (circuit : le plus petit temps ; les autres : le plus grand) ; renvoie le meilleur
+create or replace function public.submit_score(b text, v double precision) returns double precision
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); cur double precision;
+begin
+  if me is null then raise exception 'non connecté'; end if;
+  if v is null or v <> v then raise exception 'valeur invalide'; end if;
+  if b = 'circuit' then if v < 20 or v > 3600 then raise exception 'valeur invalide'; end if;
+  elsif b = 'fortune' then if v < 0 or v > 1e10 then raise exception 'valeur invalide'; end if;
+  elsif b = 'poursuite' then if v < 0 or v > 36000 then raise exception 'valeur invalide'; end if;
+  elsif b = 'serie' then if v < 0 or v > 5000 then raise exception 'valeur invalide'; end if;
+  else raise exception 'classement inconnu'; end if;
+  select value into cur from public.scores where user_id = me and board = b;
+  if cur is null then insert into public.scores (user_id, board, value) values (me, b, v); return v; end if;
+  if (b = 'circuit' and v < cur) or (b <> 'circuit' and v > cur) then
+    update public.scores set value = v, updated_at = now() where user_id = me and board = b; return v;
+  end if;
+  return cur;
+end; $$;
+
+-- les n premiers (pseudo + score), plus ma ligne si je suis plus loin ; visible sans compte
+create or replace function public.top_scores(b text, n int default 50) returns table (rank bigint, pseudo text, value double precision, is_me boolean)
+language sql security definer set search_path = public stable as $$
+  with r as (
+    select s.user_id, p.pseudo, s.value,
+           rank() over (order by case when b = 'circuit' then s.value end asc, case when b <> 'circuit' then s.value end desc) as rk
+    from public.scores s join public.profiles p on p.user_id = s.user_id
+    where s.board = b
+  )
+  select rk, pseudo, value, (user_id = auth.uid()) from r
+  where rk <= least(greatest(coalesce(n, 50), 1), 100) or user_id = auth.uid()
+  order by rk limit 101;
+$$;
+
+-- le même classement entre moi et mes amis acceptés
+create or replace function public.friend_scores(b text) returns table (rank bigint, pseudo text, value double precision, is_me boolean)
+language sql security definer set search_path = public stable as $$
+  with ids as (
+    select auth.uid() as id
+    union select friend_id from public.friends where user_id = auth.uid() and status = 'accepted'
+    union select user_id from public.friends where friend_id = auth.uid() and status = 'accepted'
+  ), r as (
+    select s.user_id, p.pseudo, s.value,
+           rank() over (order by case when b = 'circuit' then s.value end asc, case when b <> 'circuit' then s.value end desc) as rk
+    from public.scores s join public.profiles p on p.user_id = s.user_id
+    where s.board = b and s.user_id in (select id from ids)
+  )
+  select rk, pseudo, value, (user_id = auth.uid()) from r order by rk limit 100;
+$$;
+revoke all on function public.submit_score(text, double precision), public.friend_scores(text) from public, anon;
+grant execute on function public.submit_score(text, double precision), public.friend_scores(text) to authenticated;
+grant execute on function public.top_scores(text, int) to anon, authenticated;

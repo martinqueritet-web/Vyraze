@@ -141,6 +141,7 @@ const Missions = {
     const C = MS_CELL * B, i0 = Math.floor(x0 / C), i1 = Math.floor(x1 / C), j0 = Math.floor(z0 / C), j1 = Math.floor(z1 / C);
     if ((i1 - i0 + 1) * (j1 - j0 + 1) > 900) return;
     for (let I = i0; I <= i1; I++) for (let J = j0; J <= j1; J++) { const s = this.site(I, J); if (s && s.x >= x0 && s.x <= x1 && s.z >= z0 && s.z <= z1) cb(s); }
+    const T = this.findTrial ? this.findTrial() : null; if (T && T.x >= x0 && T.x <= x1 && T.z >= z0 && T.z <= z1) cb(T);   // v64 : circuit Vyraze
   },
   unlocked(s) { return Career.level >= MTYPE[s.type].need; },
   medalOf(s) { return Career.s.medals[s.id] || 0; },
@@ -221,6 +222,7 @@ const Missions = {
     if (s.type === 'race') this.startRace(G, m, R);
     else if (s.type === 'delivery') this.startDelivery(G, m, R);
     else if (s.type === 'taxi') this.startTaxi(G, m, R);
+    else if (s.type === 'trial') this.startTrial(G, m, R);
     else if (s.type === 'evade') this.startEvade(G, m, R);
     else this.startChase(G, m, R);
     if (!this.active) return;
@@ -516,6 +518,7 @@ const Missions = {
         if (m.type === 'race') this.updateRace(G, m, dt);
         else if (m.type === 'delivery') this.updateDelivery(G, m, dt);
         else if (m.type === 'taxi') this.updateTaxi(G, m, dt, R);
+        else if (m.type === 'trial') this.updateTrial(G, m, dt);
         else if (m.type === 'evade') this.updateEvade(G, m, dt);
         else this.updateChase(G, m, dt, R);
       }
@@ -561,7 +564,7 @@ const Missions = {
     c.textContent = txt; c.classList.remove('show'); if (txt) { void c.offsetWidth; c.classList.add('show'); }
   },
   showIntro(m) {
-    const desc = { race: 'Course contre trois pilotes. Passe par tous les points jaunes. 1er = or, 2e = argent, 3e = bronze.', delivery: m.fragile ? 'Livre le colis sans l\'abîmer : chaque choc l\'endommage.' : 'Livre le colis avant la fin du temps imparti. Plus tu as d\'avance, meilleure est la médaille.', taxi: 'Trois clients à transporter. Conduis vite mais en douceur : les chocs font baisser la note et le pourboire.', evade: 'La police te recherche (' + (m.stars || 2) + ' étoiles). Sors de son champ de vision et sème-la avant la fin du temps.', chase: 'Une voiture volée s\'enfuit. Rattrape-la et percute-la jusqu\'à l\'immobiliser. Ne la perds pas de vue.' }[m.type];
+    const desc = { trial: 'Contre-la-montre en solo sur le circuit Vyraze : passe par tous les points cyan le plus vite possible. Ton meilleur temps va au classement.', race: 'Course contre trois pilotes. Passe par tous les points jaunes. 1er = or, 2e = argent, 3e = bronze.', delivery: m.fragile ? 'Livre le colis sans l\'abîmer : chaque choc l\'endommage.' : 'Livre le colis avant la fin du temps imparti. Plus tu as d\'avance, meilleure est la médaille.', taxi: 'Trois clients à transporter. Conduis vite mais en douceur : les chocs font baisser la note et le pourboire.', evade: 'La police te recherche (' + (m.stars || 2) + ' étoiles). Sors de son champ de vision et sème-la avant la fin du temps.', chase: 'Une voiture volée s\'enfuit. Rattrape-la et percute-la jusqu\'à l\'immobiliser. Ne la perds pas de vue.' }[m.type];
     this.card('<div class="mr-k" style="color:' + MTYPE[m.type].css + '">' + MTYPE[m.type].name + '</div><h3>' + m.title + '</h3><p>' + desc + '</p>', 4200);
   },
   showResult(lvUp) {

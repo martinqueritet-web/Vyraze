@@ -7,7 +7,7 @@ La tâche automatique prend la première ligne `[ ]` de la section « Validé »
 - [ ] Météo : orages (éclairs, tonnerre, pluie forte) et brouillard sur la côte
 - [ ] Succès et trophées (monuments visités, kilomètres parcourus, missions réussies), écran dans le menu
 - [ ] Taxi : missions de chauffeur, clients à prendre et à déposer, pourboire selon la conduite
-- [ ] Courses de rue contre la montre, avec points de passage et classement local
+- [x] Courses de rue contre la montre, avec points de passage et classement local (v64 : circuit Vyraze + classement en ligne)
 
 ## À valider (non pris par la tâche automatique)
 

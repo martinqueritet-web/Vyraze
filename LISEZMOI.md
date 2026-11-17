@@ -122,6 +122,21 @@ Dans `build.py`, le chemin de sortie pointe vers `/mnt/user-data/outputs/asphalt
 
 ## Nouveautés de cette version (mesurées)
 
+### Version 64 : défis du jour, classements en ligne, circuit Vyraze, événements, clips et photos, intro, invitations
+
+Module `src/07zg_growth.js` (défis, records, classements, circuit, événements, intro, invitations) et `src/07zh_media.js` (clips vidéo, mode photo). Test : `tests/growth.js` (45 vérifications, serveur Supabase simulé).
+
+- **Intro jouable** : une nouvelle carrière commence au volant, 2 étoiles et deux voitures de police derrière. Police semée (ou 80 s passées) : récompense, puis la mission la plus proche au GPS. Bouton « Passer ». Les anciennes carrières ne la voient pas (migration 5).
+- **Défis du jour** (menu → Défis du jour, pastille 🔥 en haut à droite) : 3 défis tirés au sort à partir de la date (les mêmes pour tout le monde), difficulté selon le niveau. 9 types : km, missions, police semée, argent gagné, vitesse, circuit, poursuite tenue, quartiers traversés, médaille d'or. Chaque défi rapporte de l'argent et de l'XP (+10 % par jour de série, jusqu'à +100 %) ; les 3 : bonus. La série compte les jours d'affilée avec au moins un défi réussi.
+- **Événement de la semaine** (rotation chaque lundi) : orage (pluie plus fréquente, éclairs et tonnerre, gains ×1,5 sous la pluie), course de nuit (départ de nuit, courses et circuit ×2 la nuit), chasse à la prime (une voiture de police de plus par niveau, 600 € par étoile quand tu sèmes la police), double XP.
+- **Circuit Vyraze** : contre-la-montre en solo près du centre-ville (lettre V cyan). Tracé calculé avec une graine fixe : le même pour tout le monde.
+- **Classements** (menu → Classements) : circuit (meilleur temps), fortune, plus longue poursuite, série de défis. Monde (visible sans compte) ou amis (compte nécessaire). Les records sont gardés dans la carrière et envoyés dès qu'un compte est connecté. Côté Supabase : table `scores` sans accès direct, fonctions `submit_score` (garde le meilleur, bornes de valeurs), `top_scores`, `friend_scores` (voir `supabase.sql`).
+- **Clips vidéo** (bouton ● Clip ou J) : image verticale 720 × 1280 avec filigrane, sans l'interface. Réglage Affichage → Clips vidéo : en continu (les 10 à 20 dernières secondes, ordinateurs) ou à la demande (les 12 secondes suivantes, iPad). MP4 si le navigateur sait le faire (Safari, Chrome récent), sinon WebM. Sur iPad / téléphone : feuille de partage (TikTok, Photos).
+- **Mode photo** (📷 ou B) : jeu en pause, caméra libre (glisser, pincer, molette, hauteur), 5 filtres, paysage ou vertical 9:16, filigrane, PNG partagé ou téléchargé.
+- **Invitations** : le lien « Copier le lien » marche aussi sur le site Netlify (`#rejoindre=CODE`) ; en l'ouvrant, on rejoint la partie dès « Prendre le volant ». Bonus : 1 000 € une fois pour l'invité, 500 € pour l'hôte (3 par jour).
+- Correction : en ligne, l'hôte en mission envoyait une erreur à chaque image (`Missions.active.s`).
+- Limites : les classements ne peuvent pas empêcher toute triche (le jeu tourne chez le joueur) ; les valeurs impossibles sont refusées par le serveur. Le clip enregistre au rythme réel des images du jeu.
+
 ### Version 63 : comptes joueur (e-mail + mot de passe), pseudo unique, amis
 
 - Carrières → **Mon compte** :

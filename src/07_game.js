@@ -624,7 +624,7 @@ const Game = {
     if (Wanted.busted) { Wanted.busted = false; this.bustShow = 3.5; Wanted.clear(); UIHooks.busted(); Career.busted(); if (Missions.active) Missions.fail(this, 'Interpellé par la police'); }
     // monde
     Route.update(dt, this.scene);
-    Missions.update(dt, this); Heists.update(dt, this); Home.update(dt, this); Career.update(dt, this); Property.update(dt, this); Hostiles.update(dt, this); Arsenal.update(dt, this); Range.update(dt, this); Online.update(dt, this); if (typeof Party !== 'undefined') Party.update(dt); Monuments.update(); Districts.update(dt, this);
+    Missions.update(dt, this); Heists.update(dt, this); Home.update(dt, this); Career.update(dt, this); Property.update(dt, this); Hostiles.update(dt, this); Arsenal.update(dt, this); Range.update(dt, this); Online.update(dt, this); if (typeof Party !== 'undefined') Party.update(dt); Monuments.update(); Districts.update(dt, this); if (typeof Growth !== 'undefined') Growth.update(dt, this);
     Ballistics.update(dt); Crash.update(dt, this); ScenicMesh.update(dt, this); ShopWin.update(dt, this); KitBld.update(dt, this); this.dtLast = dt;   // v24 : dégâts de carrosserie
     // anticipation : on charge en avance dans la direction du déplacement (jusqu'à 2,5 s de trajet, 160 m)
     { const vv = craft ? craft.vel : this.mode === 'car' ? v.vel : null; let ax = 0, az = 0; if (vv) { ax = vv.x * 2.5; az = vv.z * 2.5; const l = Math.hypot(ax, az); if (l > 160) { ax *= 160 / l; az *= 160 / l; } }
@@ -1331,7 +1331,13 @@ function boot() {
   Cam.update(0.016, Game);
   Preload.build(Game);
   const goBtn = document.getElementById('go'); let goLabel = goBtn.textContent;
-  SaveSys.ui(); SaveSys.cloudInit(); SaveSys.initFileUI(); MailSave.boot();   // v47 : carrières (sur l'appareil + en ligne)
+  SaveSys.ui(); SaveSys.cloudInit(); SaveSys.initFileUI(); MailSave.boot();
+  if (typeof Growth !== 'undefined') {   // v64 : accueil (événement + série), boutons photo / clip / défis
+    Photo.initUI();
+    const ch = document.getElementById('gwchip'); if (ch) ch.onclick = () => { if (!document.getElementById('menu').classList.contains('show')) UI.toggleMenu(); Settings.showTab('defis'); };
+    const ev = document.getElementById('st-ev'), e = Events.cur(), D = Growth.st() && Daily.roll();
+    if (ev && e) ev.innerHTML = 'Cette semaine : <b>' + esc(e.name) + '</b>' + (D && D.streak ? ' · 🔥 série de ' + D.streak + ' jour' + (D.streak > 1 ? 's' : '') : '') + ' · 3 nouveaux défis aujourd\'hui';
+  }   // v47 : carrières (sur l'appareil + en ligne)
   goBtn.disabled = true;
   document.getElementById('loading').classList.add('done');
   goBtn.onclick = () => {
@@ -1339,6 +1345,11 @@ function boot() {
     if (Career.s.world) SaveSys.restoreWorld(Game);   // v47 : on reprend exactement là où on s'était arrêté
     MyCars.sync(Game);   // v51 : les autres voitures reviennent là où elles étaient garées
     if (Profile.needsCreation()) setTimeout(() => CharCreate.show(), 300);   // v53 : nouvelle carrière : création du personnage
+    if (typeof Growth !== 'undefined') {   // v64 : événement de la semaine, lien d'invitation, intro
+      document.body.classList.add('started'); Events.onStart(Game); Daily.roll(); Daily.chip(); Clip.reconfig();
+      if (Online.pendingCode && !Online.on) { Invite.viaLink = true; Online.join(Online.pendingCode, false); }
+      else if (!Profile.needsCreation() && Intro.wanted()) setTimeout(() => Intro.start(Game), 1200);
+    }
     if (Online.on && !Online.host) Online.placed = false;   // v48 : partie en ligne rejointe depuis l'accueil : on apparaît à côté de l'hôte
     Career.save();
     document.getElementById('start').classList.add('hide');
@@ -1367,7 +1378,8 @@ function boot() {
     if (!Game.started && Preload.done && ((Game._idleR = (Game._idleR || 0) + 1) % 30) !== 0) return;
     Perf.applyPending(Game);              // taille du canvas modifiée juste avant de dessiner : jamais d'image vide
     const tR = performance.now(); InstMerge.update(Game.camera);   // v21 : un appel de dessin par type d'objet pour tous les secteurs
-    Game.render(); Perf.renderMs = lerp(Perf.renderMs || 0, performance.now() - tR, 0.1);
+    if (typeof Photo !== 'undefined' && Photo.on) Photo.apply(Game.camera);   // v64 : mode photo (caméra libre)
+    Game.render(); if (typeof Clip !== 'undefined') Clip.frame(canvas); Perf.renderMs = lerp(Perf.renderMs || 0, performance.now() - tR, 0.1);
     Perf.checkPrograms(Game);
     if (Game._reprog > 0 && --Game._reprog === 0) Perf.progBase = Game.renderer.info.programs.length;
     if (Game.started) PlacesUI.update(Math.max(dt, 0.016), Game);   // v26 : inventaire des lieux, plus proches pour la mini-carte

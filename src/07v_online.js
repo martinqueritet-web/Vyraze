@@ -84,13 +84,13 @@ const Online = {
     const a = Foot.app || {}, s = Career.s || {};
     const pres = { v: 1, ride: this.riding ? this.riding.peer : '', n: String(typeof Profile !== 'undefined' ? Profile.nickname() : (s.name || 'Joueur')).slice(0, 24), lv: Career.level || 1, host: this.host, s: this.myState(Game), ev: this.evs,
       ap: [a.female ? 1 : 0, a.skin, a.hair, a.top, a.bottom, a.sleeve, a.legLow, a.shoes, a.hairStyle || 'short', +(a.height || 1.78).toFixed(2)],
-      obj: this.host ? this.hostObjective() : null, party: typeof Party !== 'undefined' ? Party.presence() : null };
+      obj: this.host ? this.hostObjective() : null, inv: typeof Invite !== 'undefined' && Invite.viaLink ? 1 : 0, party: typeof Party !== 'undefined' ? Party.presence() : null };
     R.presence(pres).catch(() => { });
   },
   hostObjective() {
     const busy = (typeof Missions !== 'undefined' && Missions.active) || (typeof Heists !== 'undefined' && Heists.active);
     if (!busy || !Route.dest) return null;
-    const t = Missions.active ? (MTYPE[Missions.active.s.type] || {}).name || 'Mission' : (Heists.active.def && Heists.active.def.title) || 'Coup';
+    const t = Missions.active ? (MTYPE[(Missions.active.site || {}).type] || {}).name || 'Mission' : (Heists.active.def && Heists.active.def.title) || 'Coup';
     return { t: String(t).slice(0, 40), x: Math.round(Route.dest.x), z: Math.round(Route.dest.z) };
   },
   /* ---------- ce que je reçois ---------- */

@@ -736,6 +736,74 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
 #start .st-segs button i{background:rgba(255,255,255,.2)}
 #start .st-segs button i::after{background:linear-gradient(90deg,var(--neon1),var(--neon2))}
 #menu .st-brand i{color:#ff3d7f}
+/* v64 : défis du jour, classements, intro, événements, clip et photo */
+#gwchip{position:fixed;z-index:12;top:calc(104px + env(safe-area-inset-top,0px));right:calc(18px + env(safe-area-inset-right,0px));height:28px;padding:0 12px;border:0;border-radius:14px;background:rgba(14,16,20,.62);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer;display:none}
+body.started #gwchip{display:block}
+#gwchip.all{background:linear-gradient(90deg,#ff8a00,#ff2e63)}
+#gwchip.pop{animation:gwpop .7s}
+@keyframes gwpop{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:scale(1)}}
+body.touch #gwchip{top:calc(94px + env(safe-area-inset-top,0px))}
+body.inmission #gwchip,body.cine-on #gwchip,body.photo-on #gwchip{display:none}
+#introhud{position:fixed;z-index:13;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:rgba(160,18,38,.82);color:#fff;font:600 13px Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#introhud[hidden]{display:none}
+#introhud b{font:800 15px "Chakra Petch",Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+#introhud button{border:0;border-radius:8px;padding:5px 10px;background:rgba(255,255,255,.18);color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}
+body.touch #introhud{top:calc(130px + env(safe-area-inset-top,0px))}
+#flash{position:fixed;inset:0;z-index:9;background:#eef3ff;opacity:0;pointer-events:none}
+#b-photo,#b-clip{display:none;position:fixed;z-index:12;right:calc(200px + env(safe-area-inset-right,0px));height:34px;padding:0 13px;border:0;border-radius:17px;background:rgba(14,16,20,.6);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+#b-photo{top:calc(64px + env(safe-area-inset-top,0px))}
+#b-clip{top:calc(104px + env(safe-area-inset-top,0px))}
+#b-clip.rec{background:#d0102f}
+body.started #b-photo,body.started #b-clip{display:block}
+body.cine-on #b-photo,body.cine-on #b-clip,body.photo-on #b-photo,body.photo-on #b-clip,body.sr-on #b-photo,body.sr-on #b-clip{display:none}
+body.photo-on #hud,body.photo-on .hud,body.photo-on #fhpw,body.photo-on #mapwrap,body.photo-on #b-menu,body.photo-on #b-inv,body.photo-on .tc,body.photo-on #onpill,body.photo-on #cluster,body.photo-on #prompt,body.photo-on #coophud,body.photo-on #introhud,body.photo-on #district,body.photo-on #reticle,body.photo-on #xhair{visibility:hidden}
+#photo{position:fixed;inset:0;z-index:40}
+#photo[hidden]{display:none}
+#photo-pad{position:absolute;inset:0;touch-action:none;cursor:grab}
+#photo-frame{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.55) calc(50% - 28.125vh),rgba(255,255,255,.7) calc(50% - 28.125vh),transparent calc(50% - 28.125vh + 1px),transparent calc(50% + 28.125vh - 1px),rgba(255,255,255,.7) calc(50% + 28.125vh - 1px),rgba(0,0,0,.55) calc(50% + 28.125vh))}
+#photo{overflow:hidden}
+#photo-frame[hidden]{display:none}
+#photo-body{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(640px,calc(100vw - 32px));padding:12px;border-radius:16px;background:rgba(12,14,18,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,system-ui,sans-serif}
+.ph-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.ph-row button{border:0;border-radius:9px;padding:7px 11px;background:rgba(255,255,255,.1);color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.ph-row button.sel{background:#fff;color:#111}
+.ph-row .ph-shot{background:#ff2e63;color:#fff;font-weight:800;padding:9px 18px}
+.ph-h{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;opacity:.85}
+.ph-help{margin:0;font-size:11.5px;opacity:.6}
+.gw-ev{border-radius:14px;padding:14px 16px;margin:0 0 14px;background:linear-gradient(120deg,rgba(255,46,99,.18),rgba(25,211,230,.14));border:1px solid rgba(255,255,255,.12)}
+.gw-ev span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.gw-ev b{display:block;font:800 19px "Chakra Petch",Inter,sans-serif;margin:2px 0 4px}
+.gw-ev p{margin:0 0 4px;font-size:13.5px}
+.gw-ev small{opacity:.65;font-size:12px}
+.gw-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.gw-fire{display:flex;align-items:baseline;gap:6px;font-size:22px}
+.gw-fire b{font:800 30px "Chakra Petch",Inter,sans-serif}
+.gw-fire span{font-size:13px;opacity:.75}
+.gw-sum{font-size:13px;opacity:.75}
+.gw-ch{display:grid;grid-template-columns:1fr 120px;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.1);margin-bottom:6px}
+.gw-ch b{display:block;font-size:14px}
+.gw-ch small{opacity:.65;font-size:12px}
+.gw-ch.ok{background:rgba(47,210,122,.14)}
+.gw-ch.ok b::before{content:'✓ ';color:#2fd27a}
+.gw-bar{height:7px;border-radius:4px;background:rgba(128,128,128,.25);overflow:hidden}
+.gw-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a00,#ff2e63)}
+.gw-ch.ok .gw-bar i{background:#2fd27a}
+.gw-help,.gw-note{font-size:12.5px;opacity:.7;margin:10px 0 0}
+.gw-note{opacity:.9;padding:8px 10px;border-radius:10px;background:rgba(255,176,32,.12)}
+.gw-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gw-tabs button{border:0;border-radius:9px;padding:7px 11px;background:rgba(128,128,128,.14);color:inherit;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.gw-tabs button.sel{background:#19d3e6;color:#06262b}
+.gw-scope{margin-bottom:8px}
+.gw-mine{font-size:14px;margin:4px 0 6px}
+.gw-mine small{opacity:.6}
+.gw-rank{list-style:none;margin:8px 0 0;padding:0;max-height:46vh;overflow:auto}
+.gw-rank li{display:grid;grid-template-columns:38px 1fr auto;gap:8px;padding:7px 10px;border-radius:9px;font-size:13.5px}
+.gw-rank li:nth-child(odd){background:rgba(128,128,128,.08)}
+.gw-rank li.me{background:rgba(25,211,230,.18)}
+.gw-rank i{font-style:normal;opacity:.6;font-weight:700}
+.gw-rank li:nth-child(1) i{color:#f5c542;opacity:1}.gw-rank li:nth-child(2) i{color:#cfd6df;opacity:1}.gw-rank li:nth-child(3) i{color:#d08a4a;opacity:1}
+.st-ev{margin:10px 0 0;font:600 13px Inter,sans-serif;color:rgba(255,255,255,.85)}
+.st-ev b{color:#ff5c8a}
 </style>
 </head>
 <body>
@@ -746,12 +814,13 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   <div class="st-bg" aria-hidden="true"></div>
   <div class="st-veil" aria-hidden="true"></div>
   <div class="st-main">
-    <div class="st-top"><span><b>Vyraze</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v63</button></div>
+    <div class="st-top"><span><b>Vyraze</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v64</button></div>
     <div class="st-hero">
       <h1 class="title" aria-label="Vyraze"><span class="ttl">VYRAZE</span><em class="ttl-tag">La ville est à toi</em></h1>
       <p class="sub">Une grande ville, sa banlieue, une côte et des montagnes. Ton studio t'attend au centre-ville, ta voiture est garée devant. À toi de choisir : livraisons, courses, ou les coups de Mado, Sacha, Yanis et Karim.</p>
       <div class="st-cta"><button id="go" disabled style="--p:0%">Prendre le volant</button><button class="st-ghost" type="button" data-p="online">En ligne</button><button class="st-ghost" type="button" data-p="saves">Carrières</button><button class="st-ghost" type="button" data-p="keys">Commandes</button></div>
       <p class="st-who" id="st-who"></p>
+      <p class="st-ev" id="st-ev"></p>
       <button type="button" class="st-load" id="st-load" hidden>Tu as un fichier de sauvegarde ? Le charger</button>
       <div id="loading">Génération de la ville…</div>
     </div>
@@ -780,11 +849,18 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
       <b>Souris (glisser)</b><span>Regarder autour</span>
       <b>M</b><span>Carte et destination GPS</span>
       <b>T · O · Échap</b><span>Heure +1 h · météo · menu</span>
+      <b>B · J</b><span>Mode photo · clip vidéo (à partager)</span>
     </div>
     <p class="touchhelp">Tourne le volant avec le doigt, appuie sur les pédales à droite. Glisse sur l'écran pour regarder autour. Touche la minicarte pour ouvrir la carte et choisir une destination. Les losanges orange marquent les bâtiments où tu peux entrer.</p>
   </div>
   <div class="st-panel" id="st-news" role="dialog" aria-label="Nouveautés"><button class="x" type="button" aria-label="Fermer">✕</button><h2>Nouveautés</h2>
     <ul class="st-news">
+      <li><b>Défis du jour</b> (menu → Défis du jour) : 3 défis qui changent chaque jour, récompensés, et une série 🔥 de jours d'affilée qui augmente tes gains.</li>
+      <li><b>Classements en ligne</b> (menu → Classements) : circuit Vyraze, plus grosse fortune, plus longue poursuite, série de défis. Monde ou entre amis (compte nécessaire).</li>
+      <li><b>Circuit Vyraze</b> : un contre-la-montre près du centre-ville (lettre V cyan), le même tracé pour tout le monde.</li>
+      <li><b>Événement de la semaine</b> : orage, course de nuit, chasse à la prime ou double XP, un nouveau chaque lundi.</li>
+      <li><b>Clips et photos</b> : bouton ● Clip (ou J) pour une vidéo verticale prête pour TikTok, 📷 Photo (ou B) pour un mode photo avec filtres.</li>
+      <li><b>Nouvelle intro</b> : une nouvelle carrière commence par une course-poursuite avec la police. <b>Lien d'invitation</b> : ton ami arrive directement dans ta partie, bonus pour vous deux.</li>
       <li><b>Comptes joueur</b> (Carrières → Mon compte) : crée un compte avec e-mail + mot de passe et un pseudo unique ; carrières, réglages et amis retrouvés sur tous tes appareils. Mot de passe oublié : code par e-mail. Amis : ajoute-les par pseudo et rejoins leur partie en un clic.</li>
       <li><b>Immeubles en vraies façades 3D</b> (pièces scannées Poly Haven, CC0) dans presque toute la ville et à Port-Azur, plus seulement à l'est. Correction : certains immeubles apparaissaient en bloc noir (surtout sur iPad).</li>
       <li><b>Image plus réaliste de jour :</b> couleurs de photo (ciel, herbe, trottoirs), exposition corrigée, murs patinés, plus de sol miroir par temps sec ni de franges colorées, ombres plus fines.</li>
@@ -885,6 +961,12 @@ window.__CLIPS = /*__CLIPS__*/[];
 <div id="onchat"><div id="onchat-log" aria-live="polite"></div><div class="onchat-row"><input id="onchat-in" maxlength="140" autocomplete="off" placeholder="Message à la partie (Entrée pour envoyer)"><button type="button" id="onchat-send">Envoyer</button></div></div>
 <div class="hud" id="busted"><div>Interpellé<p>La police t'a arrêté. Tu repars libre.</p></div></div>
 <button id="b-inv" type="button" aria-label="Inventaire d'armes">Armes</button>
+<button id="b-photo" type="button" aria-label="Mode photo (B)">📷 Photo</button>
+<button id="b-clip" type="button" aria-label="Enregistrer un clip vidéo (J)">● Clip</button>
+<button id="gwchip" type="button" aria-label="Défis du jour"></button>
+<div id="introhud" hidden></div>
+<div id="flash"></div>
+<div id="photo" hidden><div id="photo-pad"></div><div id="photo-frame" hidden></div><div id="photo-body"></div></div>
 <button id="b-menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 
 <!-- volant -->
@@ -930,6 +1012,8 @@ window.__CLIPS = /*__CLIPS__*/[];
       <div class="st-brand">Vyraze<i>.</i><span>Pause</span></div>
       <nav class="st-nav" aria-label="Sections">
         <button type="button" data-tab="game" class="sel">Partie</button>
+        <button type="button" data-tab="defis">Défis du jour</button>
+        <button type="button" data-tab="ranks">Classements</button>
         <button type="button" data-tab="gfx">Graphismes</button>
         <button type="button" data-tab="sound">Son</button>
         <button type="button" data-tab="ctrl">Commandes</button>
@@ -961,6 +1045,8 @@ window.__CLIPS = /*__CLIPS__*/[];
         </div>
         <p class="help">Provoquer des accidents attire la police. Les étoiles clignotent quand elle t'a perdu de vue : reste hors de son champ de vision pour la semer. Entrer dans un bâtiment te cache aussi.</p>
       </div>
+      <div class="st-pane" data-tab="defis" hidden><h2>Défis du jour</h2><div id="set-defis"></div></div>
+      <div class="st-pane" data-tab="ranks" hidden><h2>Classements</h2><div id="set-ranks"></div></div>
       <div class="st-pane" data-tab="gfx" hidden><h2>Graphismes</h2><div id="set-gfx"></div></div>
       <div class="st-pane" data-tab="sound" hidden><h2>Son</h2><div id="set-sound"></div></div>
       <div class="st-pane" data-tab="ctrl" hidden><h2>Commandes</h2><div id="set-ctrl"></div></div>

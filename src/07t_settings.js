@@ -12,7 +12,7 @@ const Settings = {
     return { shadows: 'auto', view: 1, res: 1, traffic: 1, peds: 1, post: 'auto', look: 'real', mblur: true, ssr: true, rays: true,
       master: 0.7, engine: 1, weapons: 1, ambient: 1, music: 1,
       sens: 1, invertY: false, btn: 1, assist: true,
-      minimap: true, unit: 'kmh', hints: true, bubbles: true };
+      minimap: true, unit: 'kmh', hints: true, bubbles: true, clip: 'auto' };
   },
   load() {
     this.c = this.defaults();
@@ -38,6 +38,7 @@ const Settings = {
   },
   apply(k) {
     const c = this.c; if (HEADLESS) return;
+    if (k === 'clip' && typeof Clip !== 'undefined') Clip.reconfig();
     if (!k || ['shadows', 'view', 'traffic', 'peds', 'post'].includes(k)) { if (typeof Game !== 'undefined' && Game.renderer && k) Game.setQuality(Game.qKey); }
     if (!k || k === 'res') { if (typeof Game !== 'undefined' && Game.renderer) Game.applyPR(); }
     if (!k || ['master', 'engine', 'weapons', 'ambient', 'music'].includes(k)) this.applySound();
@@ -53,7 +54,7 @@ const Settings = {
   build() {
     if (HEADLESS) return; const c = this.c;
     const host = document.getElementById('set-body'); if (!host) return;
-    const S = (lab, key, opts) => `<div class="st-row"><span>${lab}</span><div class="st-seg" data-k="${key}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${String(c[key]) === String(v) ? 'sel' : ''}">${t}</button>`).join('')}</div></div>`;
+    const S = (lab, key, opts, sub) => `<div class="st-row"><span>${lab}${sub ? '<small>' + sub + '</small>' : ''}</span><div class="st-seg" data-k="${key}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${String(c[key]) === String(v) ? 'sel' : ''}">${t}</button>`).join('')}</div></div>`;
     const R = (lab, key, min, max, step, fmt) => `<div class="st-row"><span>${lab}</span><label class="st-range"><input type="range" id="st-${key}" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${c[key]}"><output>${fmt(c[key])}</output></label></div>`;
     const T = (lab, key, sub) => `<div class="st-row"><span>${lab}${sub ? '<small>' + sub + '</small>' : ''}</span><button type="button" class="st-tog ${c[key] ? 'on' : ''}" data-t="${key}" aria-pressed="${!!c[key]}"><i></i></button></div>`;
     const pct = (v) => Math.round(v * 100) + ' %';
@@ -72,7 +73,8 @@ const Settings = {
         + R('Taille des boutons tactiles', 'btn', 0.8, 1.3, 0.05, pct),
       disp: T('Mini-carte', 'minimap') + S('Vitesse', 'unit', [['kmh', 'km/h'], ['mph', 'mph']])
         + T('Aides à l\'écran', 'hints', 'Les indications « E — … » près des lieux et des personnes')
-        + T('Bulles de dialogue', 'bubbles', 'Ce que disent les passants, au-dessus de leur tête'),
+        + T('Bulles de dialogue', 'bubbles', 'Ce que disent les passants, au-dessus de leur tête')
+        + S('Clips vidéo', 'clip', [['auto', 'Auto'], ['on', 'En continu'], ['off', 'À la demande']], 'En continu : le bouton Clip garde les 10 à 20 dernières secondes (ordinateur). À la demande : il filme les 12 secondes suivantes (plus léger, iPad).'),
     };
     for (const k in pane) { const el = document.getElementById('set-' + k); if (el) el.innerHTML = pane[k]; }
     host.querySelectorAll('.st-seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; this.set(k, b.dataset.v); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); });
@@ -86,7 +88,7 @@ const Settings = {
     this.tab = t;
     document.querySelectorAll('#menu .st-nav button').forEach(b => b.classList.toggle('sel', b.dataset.tab === t));
     document.querySelectorAll('#menu .st-pane').forEach(p => p.hidden = p.dataset.tab !== t);
-    try { if (t === 'weapons') Inventory.ui(); else if (t === 'cars') MyCars.ui(); else if (t === 'online') Online.ui(); else if (t === 'saves') SaveSys.ui(); else if (t === 'home') Furni.menuUI(); } catch (e) { }
+    try { if (t === 'weapons') Inventory.ui(); else if (t === 'cars') MyCars.ui(); else if (t === 'online') Online.ui(); else if (t === 'saves') SaveSys.ui(); else if (t === 'home') Furni.menuUI(); else if (t === 'defis') { const el = document.getElementById('set-defis'); if (el) el.innerHTML = Events.html() + Daily.html(); } else if (t === 'ranks') Records.show(); } catch (e) { }
   },
   initUI() {
     if (HEADLESS) return;
