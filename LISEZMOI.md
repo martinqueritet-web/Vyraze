@@ -122,6 +122,20 @@ Dans `build.py`, le chemin de sortie pointe vers `/mnt/user-data/outputs/asphalt
 
 ## Nouveautés de cette version (mesurées)
 
+### Version 63 : comptes joueur (e-mail + mot de passe), pseudo unique, amis
+
+- Carrières → **Mon compte** :
+  - **Créer un compte** : e-mail, pseudo (3 à 16 caractères, unique), mot de passe (8 caractères minimum, tapé deux fois). Supabase envoie un lien de confirmation, puis on se connecte.
+  - **Se connecter** : e-mail + mot de passe. Ou « Recevoir un code par e-mail » (la connexion de la v52, toujours là).
+  - **Mot de passe oublié** : code à 6 chiffres par e-mail, puis choix d'un nouveau mot de passe. « Changer de mot de passe » est aussi disponible une fois connecté.
+- Le compte garde : **toutes les carrières** (comme en v52), **les réglages** (qualité, son, commandes), **le pseudo** (nom affiché en ligne) et **les amis**. Sur un autre appareil ou un appareil vidé, la connexion fait tout revenir.
+- **Amis** : ajout par pseudo, accepter / refuser / retirer. Un ami accepté qui joue en ligne apparaît « en ligne » avec un bouton **Rejoindre** (le code de sa partie n'est visible que par ses amis acceptés, pendant 3 minutes après son dernier signal).
+- Code : `src/07zf_account.js` (étend MailSave). Appels REST Supabase : `/auth/v1/signup`, `/auth/v1/token?grant_type=password`, `/auth/v1/user` (nouveau mot de passe), table `profiles`, fonctions `pseudo_taken`, `friend_request`, `friend_answer`, `my_friends`.
+- Base : `supabase.sql` complété (table `profiles` avec pseudo unique sans tenir compte des majuscules, table `friends` sans accès direct, fonctions `security definer`). À relancer une fois dans le SQL Editor (sans risque si déjà lancé).
+- Sécurité : le mot de passe ne passe que par Supabase (jamais gardé dans le jeu ni sur l'appareil) ; seule la clé publique « anon » est dans le jeu ; chacun ne lit et ne modifie que ses données.
+- **Mise en route** : comme la v52 (projet Supabase, `supabase.sql`, modèle d'e-mail avec `{{ .Token }}`, service d'envoi d'e-mails, `cloud.config.json`), plus : Authentication → URL Configuration → **Site URL** = l'adresse du jeu (Netlify), pour le lien de confirmation.
+- Test : `tests/account.js` (26 vérifications, serveur simulé) ; `tests/mailsave.js` toujours vert.
+
 ### Version 62 : vraies façades 3D dans toute la ville, correction des blocs noirs
 
 - **Façades réelles étendues** (kits Poly Haven « Modular Urban Apartments Facade » et « Modular Factory Facade », CC0, déjà utilisés depuis la v43 à l'est) :

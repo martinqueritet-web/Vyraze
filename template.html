@@ -199,6 +199,27 @@ body.cc-on #fhpw,body.cc-on #mapwrap,body.cc-on #prompt{visibility:hidden}
 .inv-card.food b{font-size:14.5px}
 #shop .dcar.eat{opacity:.85}
 /* v52 : sauvegarde par e-mail */
+/* v63 : comptes */
+.ms-box .ms-col{display:grid;gap:8px;grid-template-columns:1fr}
+.ms-box .ms-col button{justify-self:start}
+.ms-box .ms-tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(20,22,26,.07);justify-self:start}
+.ms-box .ms-tabs button{background:transparent;color:#14161a;padding:7px 14px}
+.ms-box .ms-tabs button.on{background:#14161a;color:#fff}
+.ms-box .ms-links{font-size:12.5px;color:#4a505a;display:block}
+.ms-box .ms-ok{color:#1d6b3f;font-weight:600}
+.ms-box .ms-inline{display:flex;gap:8px;flex-wrap:wrap}
+.ms-box .ms-inline .ms-in{flex:1 1 160px;min-width:0}
+.ms-box .ms-head{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.ms-box .ms-head>div{display:grid;gap:2px}
+.ms-box .ms-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 17px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff9a3c,#ff3d7f 55%,#8a3ffc);flex:0 0 auto}
+.ms-box .ms-pseudo{font-size:16px}
+.ms-box h4{margin:8px 0 0;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#5a606b}
+.ms-box .ms-fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(20,22,26,.07)}
+.ms-box .ms-fr>span{flex:1 1 160px}
+.ms-box .ms-fr em{font-style:normal;font-size:11.5px;color:#6a707a}
+.ms-box .ms-fr em.on{color:#1d8a4f;font-weight:700}
+.ms-box .ms-acts{margin-top:6px}
+.ms-box input.ms-in{min-height:40px;font-size:16px}
 .ms-box{display:grid;gap:6px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid rgba(20,22,26,.12)}
 .ms-box.on{border-color:#1d8a4f;box-shadow:inset 0 0 0 1px #1d8a4f}
 .ms-box b{font-size:14px;color:#14161a}
@@ -725,7 +746,7 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   <div class="st-bg" aria-hidden="true"></div>
   <div class="st-veil" aria-hidden="true"></div>
   <div class="st-main">
-    <div class="st-top"><span><b>Vyraze</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v62</button></div>
+    <div class="st-top"><span><b>Vyraze</b> · monde ouvert</span><button class="st-new" type="button" data-p="news">Nouveautés v63</button></div>
     <div class="st-hero">
       <h1 class="title" aria-label="Vyraze"><span class="ttl">VYRAZE</span><em class="ttl-tag">La ville est à toi</em></h1>
       <p class="sub">Une grande ville, sa banlieue, une côte et des montagnes. Ton studio t'attend au centre-ville, ta voiture est garée devant. À toi de choisir : livraisons, courses, ou les coups de Mado, Sacha, Yanis et Karim.</p>
@@ -764,6 +785,7 @@ body.touch #fhpw .vt{grid-template-columns:1fr;gap:2px;font-size:9.5px}
   </div>
   <div class="st-panel" id="st-news" role="dialog" aria-label="Nouveautés"><button class="x" type="button" aria-label="Fermer">✕</button><h2>Nouveautés</h2>
     <ul class="st-news">
+      <li><b>Comptes joueur</b> (Carrières → Mon compte) : crée un compte avec e-mail + mot de passe et un pseudo unique ; carrières, réglages et amis retrouvés sur tous tes appareils. Mot de passe oublié : code par e-mail. Amis : ajoute-les par pseudo et rejoins leur partie en un clic.</li>
       <li><b>Immeubles en vraies façades 3D</b> (pièces scannées Poly Haven, CC0) dans presque toute la ville et à Port-Azur, plus seulement à l'est. Correction : certains immeubles apparaissaient en bloc noir (surtout sur iPad).</li>
       <li><b>Image plus réaliste de jour :</b> couleurs de photo (ciel, herbe, trottoirs), exposition corrigée, murs patinés, plus de sol miroir par temps sec ni de franges colorées, ombres plus fines.</li>
       <li><b>Le jeu s'appelle maintenant Vyraze</b>, avec une nouvelle cover. Tes carrières et tes fichiers de sauvegarde sont gardés.</li>

@@ -5,7 +5,7 @@
 cd "$(dirname "$0")/.." || exit 1
 [ -d node_modules/three ] || npm install --no-audit --no-fund >/dev/null 2>&1
 [ -f game.js ] || ASPHALTE_SINGLE= python3 build.py >/dev/null
-LIST=${*:-"full saves online mycars life showroom wardrobe furni mailsave coop coop2 monuments shoot police zfight save heists wanted crash places interior coast beach minds kit physics traffic people gangjobs regions route scenic visuals gta_police gps houses sound gun gait humans crowd towers"}
+LIST=${*:-"full saves online mycars life showroom wardrobe furni mailsave account coop coop2 monuments shoot police zfight save heists wanted crash places interior coast beach minds kit physics traffic people gangjobs regions route scenic visuals gta_police gps houses sound gun gait humans crowd towers"}
 : > test-results.log; total=0
 for t in $LIST; do
   [ -f tests/$t.js ] || continue
