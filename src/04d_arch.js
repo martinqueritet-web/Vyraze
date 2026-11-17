@@ -285,7 +285,7 @@ Object.assign(Arch, {
   },
   /* détails d'un bâtiment (appelé pour les secteurs détaillés) */
   building(W, bal, b, q, sills) {
-    if (b.parkade || b.kit) return;   // v43 : immeubles en vraies pièces de façade (module 04r)
+    if (b.parkade || (b.kit && typeof KitBld !== 'undefined' && KitBld.enabled)) return;   // v43 : immeubles en vraies pièces de façade (module 04r) ; v62 : sans façades réelles (iPad), détails habituels
     this.sills(b, sills, q);
     const x0 = b.x - b.w / 2, x1 = b.x + b.w / 2, z0 = b.z - b.d / 2, z1 = b.z + b.d / 2, base = b.base !== undefined ? b.base : CURB;
     const F = this.facade(b), wall = b.col, dark = archCol(wall, 0.62), light = archCol(wall, 1.08), mid = archCol(wall, 0.85);

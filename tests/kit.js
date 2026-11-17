@@ -1,12 +1,14 @@
 // v43 : immeubles en vraies pièces de façade : repérage déterministe, hauteurs calées, composition finie et sans trou
 require('./harness')(`
 Game.init(); let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
-const L = []; for (let i = -12; i < 30; i++) for (let j = -40; j < 30; j++) { const p = World.blockPlan(i, j); if (p) for (const b of p.blds) if (b.kit) L.push(b); }
+const L = [], PL = []; for (let i = -12; i < 30; i++) for (let j = -40; j < 30; j++) { const p = World.blockPlan(i, j); if (p) for (const b of p.blds) if (b.kit) { L.push(b); PL.push(p); } }
 const fac = L.filter(b => b.kit === 'fac').length, apt = L.filter(b => b.kit === 'apt').length;
 ok(fac > 40 && apt > 20, 'immeubles à façade réelle : ' + fac + ' en briques, ' + apt + ' enduits');
 ok(L.every(b => Math.abs((b.h - (b.kit === 'apt' ? 0.6 : 0.25)) / 3 - b.kitN) < 1e-6 && b.style === 2 && b.kitN >= 2), 'hauteurs calées sur des étages de 3 m');
 ok(L.every(b => !(b.biz >= 0 && b.biz !== undefined) && !b.club), 'aucun commerce ni boîte de nuit converti');
-ok(L.every(b => b.x > 80 || World.zoneOf(b.x, b.z) === 'industrial'), 'seulement dans les quartiers américains (est, zone industrielle)');
+ok(L.every(b => typeof b._fs === 'number' && isFinite(Arch.facade(b).seed)), 'v62 : graine de façade définie (plus de boîte noire)');
+ok(PL.every(p => !(p.zone === 'city' && p.cx < -200 && p.cz < -200)), 'v62 : partout sauf le Vieux Quartier');
+ok(L.some(b => b.x < 0 && World.zoneOf(b.x, b.z) === 'city'), 'v62 : aussi à l ouest de la ville');
 // composition
 let n = 0, bad = 0, fe = 0, keys = new Set(), maxPer = 0;
 for (const b of L.slice(0, 120)) { b._kitP = null; const P = KitBld.place(b); maxPer = Math.max(maxPer, P.length); for (const [k, m] of P) { n++; keys.add(k); if (!m.every(Number.isFinite)) bad++; if (k === 'fe:platform') fe++; } }

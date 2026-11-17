@@ -439,19 +439,25 @@ const World = {
      de façade (module 04r) ; leur hauteur est calée sur des étages de 3 m. Déterministe. */
   _kitMark(plan) {
     if (plan.kitDone) return; plan.kitDone = true;
-    if (!((plan.zone === 'city' && plan.cx > 150) || plan.zone === 'industrial')) return;
+    // v62 : étendu à toute la ville hors Vieux Quartier (pierre de Paris gardée), au centre (immeubles bas) et à Port-Azur
+    const Z = plan.zone, east = Z === 'city' && plan.cx > 150;
+    const zoneOk = Z === 'industrial' || east || (Z === 'city' && !(plan.cx < -200 && plan.cz < -200)) || Z === 'downtown' || Z === 'c2center' || Z === 'c2town';
+    if (!zoneOk) return;
     for (const b of plan.blds) {
       if (b.parkade || b.station || b.cols || b.annex || b.club || b.bigSign || b.yLift || (b.biz >= 0 && b.biz !== undefined) || (b.shop >= 0 && b.shop !== undefined)) continue;
       if (b.acc && !['apart', 'lobby', 'warehouse'].includes(b.acc.kind)) continue;
       if (Math.min(b.w, b.d) < 7.5 || Math.max(b.w, b.d) > 72) continue;
       const r = hash2(Math.round(b.x * 3), Math.round(b.z * 3), 6060);
       let kit = null;
-      if (b.style === 2 && b.h <= 27) kit = r < 0.5 ? 'fac' : 'apt';
+      if (!east && Z !== 'industrial' && (b.mat === 'pierre' || b.mat === 'moellons')) continue;   // v62 : façades en pierre de taille conservées
+      const pA = east || Z === 'industrial' ? 0.5 : (Z === 'c2center' || Z === 'c2town' ? 0.95 : 0.8);   // ailleurs : surtout des immeubles enduits
+      if (b.style === 2 && b.h <= 27) kit = r < pA ? (pA === 0.5 ? 'fac' : 'apt') : (pA === 0.5 ? 'apt' : 'fac');
       else if (b.style === 4 && b.h <= 17 && r < 0.75) kit = 'fac';
       if (!kit) continue;
       const n = clamp(Math.round((b.h - 0.5) / 3), 2, 8);
       b.kit = kit; b.kitN = n; b.h = kit === 'apt' ? 3 * n + 0.6 : 3 * n + 0.25;
-      b.style = 2; b._fv = kit === 'fac' ? 2 : 0; b.mat = kit === 'fac' ? 'brique' : 'enduit'; b.roof = 'flat'; b.dock = false;
+      b.style = 2; b._fs = hash2(Math.round(b.x * 3), Math.round(b.z * 3), 78) * 0.999;   /* v62 : graine de façade (sans elle : boîte noire, NaN dans le shader) */
+      b._fv = kit === 'fac' ? 2 : 0; b.mat = kit === 'fac' ? 'brique' : 'enduit'; b.roof = 'flat'; b.dock = false;
       if (kit === 'apt') b.col = [0xf0ebe0, 0xe6dccb, 0xd8d4cc, 0xe9e1cf, 0xcfc8bb, 0xe2d6c2, 0xc8bfb0, 0xd9cdb8][Math.floor(r * 2 * 8) % 8];
     }
   },

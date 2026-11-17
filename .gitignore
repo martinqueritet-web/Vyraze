@@ -5,3 +5,4 @@ cloud.config.json
 __pycache__/
 *.log
 test-results.log
+assets/meshy/

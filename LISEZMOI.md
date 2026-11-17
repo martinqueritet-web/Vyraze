@@ -122,6 +122,16 @@ Dans `build.py`, le chemin de sortie pointe vers `/mnt/user-data/outputs/asphalt
 
 ## Nouveautés de cette version (mesurées)
 
+### Version 62 : vraies façades 3D dans toute la ville, correction des blocs noirs
+
+- **Façades réelles étendues** (kits Poly Haven « Modular Urban Apartments Facade » et « Modular Factory Facade », CC0, déjà utilisés depuis la v43 à l'est) :
+  - ouest de la ville, Port-Azur (centre et ville), immeubles bas du centre ;
+  - surtout des immeubles enduits hors de l'est ; les façades en pierre de taille et le Vieux Quartier restent comme avant.
+- **Correction d'un bug présent depuis la v43** : les immeubles à façade réelle n'avaient pas de « graine » de façade, ce qui donnait un bloc entièrement noir là où les façades réelles ne s'affichent pas (iPad, téléphones, ordinateurs modestes). Ils ont maintenant leur façade habituelle (fenêtres, corniches, balcons).
+- Sécurité en plus : quand les façades réelles sont coupées, la boîte n'entre plus jamais en mode « pièces intérieures ».
+- **Limite honnête** : il n'existe toujours pas de modèles gratuits et réalistes de maisons ou de monuments entiers téléchargeables sans compte. Meshy (génération par IA) refuse la création par accès automatique sur l'offre gratuite ; les modèles faits sur meshy.ai ou téléchargés sur Sketchfab peuvent être envoyés et intégrés.
+- Test : `tests/kit.js` (graine définie, zones).
+
 ### Version 61 : image « photo réaliste de jour » (lot 1 : lumière, ciel, sols, murs)
 
 - Ciel : bleu moins saturé et plus clair, horizon plus laiteux.

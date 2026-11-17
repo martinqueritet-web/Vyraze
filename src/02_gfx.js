@@ -564,7 +564,7 @@ function makeBuildingMaterial(style, safe) {
           float fvx0 = floor(vVar.x + 0.5); float kitF = step(127.5, fvx0); float fvx = fvx0 - 128.0 * kitF;
           // v43 : la façade réelle n'est posée que près de la caméra (même règle que KitBld.update, rayon un peu plus court)
           vec2 kd = max(abs(cameraPosition.xz - vCenter.xz) - vSize.xz * 0.5, vec2(0.0));
-          float kitN = kitF * step(length(vec3(kd, max(0.0, cameraPosition.y - vCenter.y - vSize.y - 20.0))), uKitR); float fvar = mod(fvx, 8.0);   // v43 : 128 = façade réelle devant (04r)
+          float kitN = kitF * step(0.5, uKitR) * step(length(vec3(kd, max(0.0, cameraPosition.y - vCenter.y - vSize.y - 20.0))), uKitR);   /* v62 : façades réelles coupées (iPad) : jamais de boîte noire */ float fvar = mod(fvx, 8.0);   // v43 : 128 = façade réelle devant (04r)
           float bmat = floor(fvx / 8.0 + 0.01);
           vec3 wallCol = diffuseColor.rgb;
           float bal = 0.0, brick = 0.0, fin = 0.0, cornice = 0.0, panel = 0.0;
