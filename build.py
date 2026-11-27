@@ -17,7 +17,9 @@ _rbS = _small_atlases(ven['rb_people.js'])
 ven['rb_people.js'] = ven['rb_people.js'].rstrip() + '\nRB_PEOPLE.atlasesS = ' + json.dumps(['data:image/webp;base64,' + base64.b64encode(x).decode() for x in _rbS]) + ';\n'
 
 # 1) fichier unique (téléchargement) : tout est dans la page
-CLOUD = json.load(open('cloud.config.json')) if os.path.exists('cloud.config.json') else None   # v52 : sauvegarde par e-mail (Supabase)
+CLOUD = json.load(open('cloud.config.json')) if os.path.exists('cloud.config.json') else None
+if not CLOUD and os.environ.get('VYRAZE_SUPABASE_URL') and os.environ.get('VYRAZE_SUPABASE_ANON'):   # hébergeur (Render) : clé publique anon dans les variables d'environnement
+    CLOUD = {'url': os.environ['VYRAZE_SUPABASE_URL'].rstrip('/'), 'anonKey': os.environ['VYRAZE_SUPABASE_ANON']}   # v52 : sauvegarde par e-mail (Supabase)
 if CLOUD and not (CLOUD.get('url') and CLOUD.get('anonKey')): CLOUD = None
 src = src.replace('/*__CLOUDCFG__*/null', json.dumps(CLOUD))
 js = ''.join(ven[v] + '\n' for v in VENDOR) + src

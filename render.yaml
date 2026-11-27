@@ -1,0 +1,16 @@
+# Render : site statique reconstruit à chaque envoi sur GitHub (branche main)
+services:
+  - type: web
+    name: vyraze
+    runtime: static
+    buildCommand: pip install -r requirements.txt && ASPHALTE_SINGLE= ASPHALTE_INDEX=1 ASPHALTE_NOGAMEJS=1 python3 build.py site
+    staticPublishPath: site
+    envVars:
+      - key: VYRAZE_SUPABASE_URL
+        sync: false
+      - key: VYRAZE_SUPABASE_ANON
+        sync: false
+    headers:
+      - path: /*.webp
+        name: Cache-Control
+        value: public, max-age=604800
